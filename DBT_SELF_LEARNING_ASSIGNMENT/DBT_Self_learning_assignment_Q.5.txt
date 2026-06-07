@@ -1,0 +1,182 @@
+
+Q.5) Use of flow control statement in Stored Procedure Use of conditional statements in Stored Procedure.
+
+Microsoft Windows [Version 10.0.26200.8524]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Sanjana>mysql --version
+mysql  Ver 8.0.45 for Win64 on x86_64 (MySQL Community Server - GPL)
+
+C:\Users\Sanjana>mysql -u root -p
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 88
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| db3                |
+| dbt_self_learning  |
+| dbt_self_learning2 |
+| dbt_self_learning3 |
+| demobuild          |
+| information_schema |
+| my_new_data        |
+| myhibernate_db     |
+| mysql              |
+| performance_schema |
+| sanjanadb1         |
+| selflearning_dbt   |
+| sys                |
+| test               |
++--------------------+
+
+mysql> CREATE DATABASE dbt_self_learning5;
+Query OK, 1 row affected (0.01 sec)
+
+
+mysql> DELIMITER //
+mysql>
+mysql> CREATE PROCEDURE GetBookCategoryByPrice(
+    ->     IN p_book_id INT,
+    ->     OUT p_price_tier VARCHAR(20)
+    -> )
+    -> BEGIN
+    ->     DECLARE v_price DECIMAL(10,2);
+    ->
+    ->     -- Fetch the price of the book
+    ->     SELECT price INTO v_price FROM Books WHERE book_id = p_book_id;
+    ->
+    ->     -- Apply Conditional Logic
+    ->     IF v_price < 500.00 THEN
+    ->         SET p_price_tier = 'Budget';
+    ->     ELSEIF v_price >= 500.00 AND v_price <= 800.00 THEN
+    ->         SET p_price_tier = 'Standard';
+    ->     ELSE
+    ->         SET p_price_tier = 'Premium';
+    ->     END IF;
+    -> END //
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> DELIMITER ;
+mysql> -- Call for Book ID 1 (Java Complete Reference - Price: 750)
+mysql> CALL GetBookCategoryByPrice(1, @tier);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT @tier AS Book_Tier;
++-----------+
+| Book_Tier |
++-----------+
+| Standard  |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> DELIMITER //
+mysql>
+mysql> CREATE PROCEDURE GetMemberBorrowLimit(
+    ->     IN p_member_id INT,
+    ->     OUT p_borrow_limit INT
+    -> )
+    -> BEGIN
+    ->     DECLARE v_type VARCHAR(30);
+    ->
+    ->     -- Fetch membership type
+    ->     SELECT membership_type INTO v_type FROM Members WHERE member_id = p_member_id;
+    ->
+    ->     -- Apply CASE statement
+    ->     CASE v_type
+    ->         WHEN 'Premium' THEN SET p_borrow_limit = 10;
+    ->         WHEN 'Regular' THEN SET p_borrow_limit = 3;
+    ->         ELSE SET p_borrow_limit = 1;
+    ->     END CASE;
+    -> END //
+Query OK, 0 rows affected (0.02 sec)
+
+
+mysql> SELECT @limit AS Max_Books_Allowed;
++-------------------+
+| Max_Books_Allowed |
++-------------------+
+|                10 |
++-------------------+
+1 row in set (0.00 sec)
+
+
+mysql> CREATE PROCEDURE BulkInsertTestBooks(
+    ->     IN p_count INT
+    -> )
+    -> BEGIN
+    ->     DECLARE v_counter INT DEFAULT 1;
+    ->
+    ->     -- Execute logic while condition remains true
+    ->     WHILE v_counter <= p_count DO
+    ->         INSERT INTO Books (title, category, price)
+    ->         VALUES (CONCAT('Sample Test Book ', v_counter), 'Testing', 100.00 + v_counter);
+    ->
+    ->         SET v_counter = v_counter + 1;
+    ->     END WHILE;
+    -> END //
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> -- Verify the new looped rows inside the table
+mysql> SELECT * FROM Books WHERE category = 'Testing';
++---------+--------------------+----------+--------+
+| book_id | title              | category | price  |
++---------+--------------------+----------+--------+
+|       6 | Sample Test Book 1 | Testing  | 101.00 |
+|       7 | Sample Test Book 2 | Testing  | 102.00 |
+|       8 | Sample Test Book 3 | Testing  | 103.00 |
++---------+--------------------+----------+--------+
+
+mysql> CREATE PROCEDURE ProcessITBooksString(
+    ->     OUT p_title_list TEXT
+    -> )
+    -> BEGIN
+    ->     DECLARE v_done INT DEFAULT 0;
+    ->     DECLARE v_title VARCHAR(100);
+    ->
+    ->     -- Define a Cursor to extract IT books
+    ->     DECLARE book_cursor CURSOR FOR SELECT title FROM Books WHERE category = 'IT';
+    ->     DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+    ->
+    ->     SET p_title_list = '';
+    ->     OPEN book_cursor;
+    ->
+    ->     -- Start the structured label block loop
+    ->     it_loop: LOOP
+    ->         FETCH book_cursor INTO v_title;
+    ->
+    ->         -- Equivalent to a Break statement
+    ->         IF v_done = 1 THEN
+    ->             LEAVE it_loop;
+    ->         END IF;
+    ->
+    ->         -- Format list string building
+    ->         SET p_title_list = CONCAT(p_title_list, v_title, ' | ');
+    ->
+    ->     END LOOP it_loop;
+    ->
+    ->     CLOSE book_cursor;
+    -> END //
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT @list AS IT_Inventory_Summary;
++--------------------------------------------------------------+
+| IT_Inventory_Summary                                         |
++--------------------------------------------------------------+
+| Java Complete Reference | Python Basics | C++ Programming |  |
++--------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+
+

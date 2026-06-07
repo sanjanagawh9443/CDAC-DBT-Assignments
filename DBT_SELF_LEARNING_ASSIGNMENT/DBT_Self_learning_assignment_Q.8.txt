@@ -1,0 +1,133 @@
+
+Q.8) Exception handling in Stored Procedure Exception handling with various handler actions.
+
+Microsoft Windows [Version 10.0.26200.8524]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Sanjana>mysql --version
+mysql  Ver 8.0.45 for Win64 on x86_64 (MySQL Community Server - GPL)
+
+C:\Users\Sanjana>mysql -u root -p
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 88
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE dbt_self_learning8;
+Query OK, 1 row affected (0.01 sec)
+
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| db3                |
+| dbt_self_learning  |
+| dbt_self_learning2 |
+| dbt_self_learning3 |
+| dbt_self_learning4 |
+| dbt_self_learning5 |
+| dbt_self_learning6 |
+| dbt_self_learning7 |
+| dbt_self_learning8 |
+| demobuild          |
+| information_schema |
+| my_new_data        |
+| myhibernate_db     |
+| mysql              |
+| performance_schema |
+| sanjanadb1         |
+| selflearning_dbt   |
+| sys                |
+| test               |
++--------------------+
+19 rows in set (0.00 sec)
+
+
+mysql> CREATE DATABASE IF NOT EXISTS cdca_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE cdca_db;
+Database changed
+mysql>
+mysql> -- Table structural setup
+mysql> CREATE TABLE employees (
+    ->     emp_id INT PRIMARY KEY,
+    ->     emp_name VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql>
+mysql> -- Ek entry pehle se insert kar di taaki duplicate check kar sakein
+mysql> INSERT INTO employees (emp_id, emp_name) VALUES (101, 'Rahul');
+Query OK, 1 row affected (0.01 sec)
+
+
+mysql> DELIMITER $$
+mysql>
+mysql> DROP PROCEDURE IF EXISTS CDCA_Data_Insert_Proc$$
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql>
+mysql> CREATE PROCEDURE CDCA_Data_Insert_Proc(IN p_emp_id INT, IN p_name VARCHAR(50))
+    -> BEGIN
+    ->     DECLARE v_sqlstate CHAR(5) DEFAULT '00000';
+    ->     DECLARE v_msg TEXT;
+    ->
+    ->     -- EXIT HANDLER Definition
+    ->     DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    ->     BEGIN
+    ->         GET DIAGNOSTICS CONDITION 1
+    ->             v_sqlstate = RETURNED_SQLSTATE, v_msg = MESSAGE_TEXT;
+    ->         ROLLBACK;
+    ->         SELECT CONCAT('Error caught by EXIT HANDLER! State: ', v_sqlstate, ' | Message: ', v_msg) AS execution_result;
+    ->     END;
+    ->
+    ->     START TRANSACTION;
+    ->         INSERT INTO employees (emp_id, emp_name) VALUES (p_emp_id, p_name);
+    ->     COMMIT;
+    ->
+    ->     SELECT 'Transaction Completed Successfully!' AS execution_result;
+    -> END$$
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> DELIMITER ;
+mysql> -- ID 102 table mein nahi hai, isliye yeh safely insert ho jayega.
+mysql> CALL CDCA_Data_Insert_Proc(102, 'Amit');
++-------------------------------------+
+| execution_result                    |
++-------------------------------------+
+| Transaction Completed Successfully! |
++-------------------------------------+
+1 row in set (0.01 sec)
+
+
+mysql> -- ID 101 pehle se database mein hai. Primary key violation error aayega!
+mysql> CALL CDCA_Data_Insert_Proc(101, 'Duplicate Rahul');
++---------------------------------------------------------------------------------------------------------+
+| execution_result                                                                                        |
++---------------------------------------------------------------------------------------------------------+
+| Error caught by EXIT HANDLER! State: 23000 | Message: Duplicate entry '101' for key 'employees.PRIMARY' |
++---------------------------------------------------------------------------------------------------------+
+
+
+mysql> -- Yeh check karne ke liye ki table safe hai aur sirph sahi entries saved hain
+mysql> SELECT * FROM employees;
++--------+----------+
+| emp_id | emp_name |
++--------+----------+
+|    101 | Rahul    |
+|    102 | Amit     |
++--------+----------+
+2 rows in set (0.00 sec)
+
+
+

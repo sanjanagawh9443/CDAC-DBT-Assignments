@@ -1,0 +1,133 @@
+
+Q.6)Writing procedures with Declare, fetch and close cursor Example of each type of cursors.
+
+
+Microsoft Windows [Version 10.0.26200.8524]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Sanjana>mysql --version
+mysql  Ver 8.0.45 for Win64 on x86_64 (MySQL Community Server - GPL)
+
+C:\Users\Sanjana>mysql -u root -p
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 88
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+
+mysql> CREATE DATABASE dbt_self_learning6;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| db3                |
+| dbt_self_learning  |
+| dbt_self_learning2 |
+| dbt_self_learning3 |
+| dbt_self_learning4 |
+| dbt_self_learning5 |
+| dbt_self_learning6 |
+| demobuild          |
+| information_schema |
+| my_new_data        |
+| myhibernate_db     |
+| mysql              |
+| performance_schema |
+| sanjanadb1         |
+| selflearning_dbt   |
+| sys                |
+| test               |
++--------------------+
+
+mysql> DELIMITER //
+mysql>
+mysql> CREATE PROCEDURE ProcessBookDiscounts()
+    -> BEGIN
+    ->     -- 1. Declare variables to hold fetched row data
+    ->     DECLARE v_book_id INT;
+    ->     DECLARE v_category VARCHAR(50);
+    ->     DECLARE v_price DECIMAL(10,2);
+    ->     DECLARE v_done INT DEFAULT 0;
+    ->
+    ->     -- 2. DECLARE the cursor with its select query
+    ->     DECLARE book_cursor CURSOR FOR
+    ->         SELECT book_id, category, price FROM Books;
+    ->
+    ->     -- 3. DECLARE a handler to break the loop when data ends
+    ->     DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+    ->
+    ->     -- 4. OPEN the cursor to execute the query
+    ->     OPEN book_cursor;
+    ->
+    ->     -- Start loop processing
+    ->     read_loop: LOOP
+    ->         -- 5. FETCH the row data into local variables
+    ->         FETCH book_cursor INTO v_book_id, v_category, v_price;
+    ->
+    ->         -- Check if handler caught a 'NOT FOUND' condition
+    ->         IF v_done = 1 THEN
+    ->             LEAVE read_loop;
+    ->         END IF;
+    ->
+    ->         -- Process the row logic row-by-row
+    ->         IF v_category = 'IT' THEN
+    ->             UPDATE Books
+    ->             SET price = price * 0.90
+    ->             WHERE book_id = v_book_id;
+    ->         END IF;
+    ->
+    ->     END LOOP;
+    ->
+    ->     -- 6. CLOSE the cursor to free system memory resources
+    ->     CLOSE book_cursor;
+    -> END //
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> -- View prices before discount processing
+mysql> SELECT title, category, price FROM Books WHERE category = 'IT';
++-------------------------+----------+--------+
+| title                   | category | price  |
++-------------------------+----------+--------+
+| Java Complete Reference | IT       | 750.00 |
+| Python Basics           | IT       | 450.00 |
+| C++ Programming         | IT       | 500.00 |
++-------------------------+----------+--------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Run your cursor procedure
+mysql> CALL ProcessBookDiscounts();
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> -- View adjusted prices after cursor execution
+mysql> SELECT title, category, price FROM Books WHERE category = 'IT';
++-------------------------+----------+--------+
+| title                   | category | price  |
++-------------------------+----------+--------+
+| Java Complete Reference | IT       | 675.00 |
+| Python Basics           | IT       | 405.00 |
+| C++ Programming         | IT       | 450.00 |
++-------------------------+----------+--------+
+3 rows in set (0.00 sec)
+
+
+CALL GetTotalAssetValue(@total_a' at line 1
+mysql> SELECT @total_assets AS Total_Library_Value;
++------------------------------------------+
+| Total_Library_Value                      |
++------------------------------------------+
+| NULL                                     |
++------------------------------------------+

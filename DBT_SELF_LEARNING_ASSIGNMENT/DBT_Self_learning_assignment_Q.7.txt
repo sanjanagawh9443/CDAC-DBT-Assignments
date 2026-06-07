@@ -1,0 +1,219 @@
+
+Q.7) Create Before Triggers Create After Triggers.
+
+
+Microsoft Windows [Version 10.0.26200.8524]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Sanjana>mysql --version
+mysql  Ver 8.0.45 for Win64 on x86_64 (MySQL Community Server - GPL)
+
+C:\Users\Sanjana>mysql -u root -p
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 88
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE dbt_self_learning7;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| db3                |
+| dbt_self_learning  |
+| dbt_self_learning2 |
+| dbt_self_learning3 |
+| dbt_self_learning4 |
+| dbt_self_learning5 |
+| dbt_self_learning6 |
+| dbt_self_learning7 |
+| demobuild          |
+| information_schema |
+| my_new_data        |
+| myhibernate_db     |
+| mysql              |
+| performance_schema |
+| sanjanadb1         |
+| selflearning_dbt   |
+| sys                |
+| test               |
++--------------------+
+18 rows in set (0.00 sec)
+
+mysql> CREATE TABLE products (
+    ->     prod_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     prod_name VARCHAR(100),
+    ->     price DECIMAL(10,2)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql>
+mysql> -- 3. Create Audit Table
+mysql> CREATE TABLE product_audit (
+    ->     audit_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     prod_id INT,
+    ->     action_performed VARCHAR(50),
+    ->     action_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- 4. Insert Initial Dummy Data
+mysql> INSERT INTO products (prod_name, price)
+    -> VALUES
+    -> ('Laptop', 30000),
+    -> ('Mobile', 45000);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- Check Initial Data
+mysql> SELECT * FROM products;
++---------+-----------+----------+
+| prod_id | prod_name | price    |
++---------+-----------+----------+
+|       1 | Laptop    | 30000.00 |
+|       2 | Mobile    | 45000.00 |
++---------+-----------+----------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. BEFORE INSERT TRIGGER (Sets minimum price to 10000 if inserted lower)
+mysql> DELIMITER $$
+mysql> CREATE TRIGGER before_product_insert
+    -> BEFORE INSERT
+    -> ON products
+    -> FOR EACH ROW
+    -> BEGIN
+    ->     IF NEW.price < 10000 THEN
+    ->         SET NEW.price = 10000;
+    ->     END IF;
+    -> END $$
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DELIMITER ;
+mysql>
+mysql> -- Test BEFORE INSERT Trigger
+mysql> INSERT INTO products (prod_name, price) VALUES ('Earbuds', 5000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM products;
++---------+-----------+----------+
+| prod_id | prod_name | price    |
++---------+-----------+----------+
+|       1 | Laptop    | 30000.00 |
+|       2 | Mobile    | 45000.00 |
+|       3 | Earbuds   | 10000.00 |
++---------+-----------+----------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 6. AFTER INSERT TRIGGER (Logs new insertions)
+mysql> DELIMITER $$
+mysql> CREATE TRIGGER after_product_insert
+    -> AFTER INSERT
+    -> ON products
+    -> FOR EACH ROW
+    -> BEGIN
+    ->     INSERT INTO product_audit (prod_id, action_performed)
+    ->     VALUES (NEW.prod_id, 'Product Inserted');
+    -> END $$
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DELIMITER ;
+mysql>
+mysql> -- Test AFTER INSERT Trigger
+mysql> INSERT INTO products (prod_name, price) VALUES ('Tablet', 35000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM products;
++---------+-----------+----------+
+| prod_id | prod_name | price    |
++---------+-----------+----------+
+|       1 | Laptop    | 30000.00 |
+|       2 | Mobile    | 45000.00 |
+|       3 | Earbuds   | 10000.00 |
+|       4 | Tablet    | 35000.00 |
++---------+-----------+----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM product_audit;
++----------+---------+------------------+---------------------+
+| audit_id | prod_id | action_performed | action_time         |
++----------+---------+------------------+---------------------+
+|        1 |       4 | Product Inserted | 2026-06-03 00:05:54 |
++----------+---------+------------------+---------------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 7. BEFORE UPDATE TRIGGER (Prevents price from dropping below 0)
+mysql> DELIMITER $$
+mysql> CREATE TRIGGER before_product_update
+    -> BEFORE UPDATE
+    -> ON products
+    -> FOR EACH ROW
+    -> BEGIN
+    ->     IF NEW.price < 0 THEN
+    ->         SET NEW.price = OLD.price;
+    ->     END IF;
+    -> END $$
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DELIMITER ;
+mysql>
+mysql> -- Test BEFORE UPDATE Trigger (Fails silently/keeps old value)
+mysql> UPDATE products SET price = -5000 WHERE prod_id = 1;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> SELECT * FROM products;
++---------+-----------+----------+
+| prod_id | prod_name | price    |
++---------+-----------+----------+
+|       1 | Laptop    | 30000.00 |
+|       2 | Mobile    | 45000.00 |
+|       3 | Earbuds   | 10000.00 |
+|       4 | Tablet    | 35000.00 |
++---------+-----------+----------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 8. AFTER UPDATE TRIGGER (Logs price updates)
+mysql> DELIMITER $$
+mysql> CREATE TRIGGER after_product_update
+    -> AFTER UPDATE
+    -> ON products
+    -> FOR EACH ROW
+    -> BEGIN
+    ->     INSERT INTO product_audit (prod_id, action_performed)
+    ->     VALUES (NEW.prod_id, 'Product Updated');
+    -> END $$
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DELIMITER ;
+mysql>
+mysql> -- Test AFTER UPDATE Trigger
+mysql> UPDATE products SET price = 50000 WHERE prod_id = 2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM product_audit;
++----------+---------+------------------+---------------------+
+| audit_id | prod_id | action_performed | action_time         |
++----------+---------+------------------+---------------------+
+|        1 |       4 | Product Inserted | 2026-06-03 00:05:54 |
+|        2 |       2 | Product Updated  | 2026-06-03 00:05:54 |
++----------+---------+------------------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql>

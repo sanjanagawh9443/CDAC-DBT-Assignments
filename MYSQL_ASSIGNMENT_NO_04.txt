@@ -1,0 +1,1116 @@
+Question 1: Count total no. of employees.
+
+Query: select count(*) from emp;
+
+Output: 
++--------------+
+| count(*) |
++--------------+
+|           30 |
++--------------+
+1 row in set (0.09 sec)
+
+====================================================================================================================================
+
+Question 2: Determine the maximum and minimum salary.
+
+Query: SELECT MAX(SAL) 'MAXIMUM SALARY', MIN(SAL) 'MINIMUM SALARY' FROM EMP;
+
+Output: 
++----------------+----------------+
+| MAXIMUM SALARY | MINIMUM SALARY |
++----------------+----------------+
+|           5000 |            800 |
++----------------+----------------+
+
+====================================================================================================================================
+
+Question 3: Display the count of employees having salary greater than 3000.
+
+Query: SELECT COUNT(*) FROM EMP WHERE SAL>3000;
+
+Output:
+ +----------+
+| COUNT(*) |
++----------+
+|        4 |
++----------+
+
+====================================================================================================================================
+
+Question 4:Print department wise count of employees.
+
+Query: SELECT JOB, COUNT(JOB) COUNT FROM EMP GROUP BY JOB;
+
+Output: 
+
++---------------------+-------+
+| JOB                 | COUNT |
++---------------------+-------+
+| Compliance officers |     3 |
+| Public Relation     |     2 |
+| CLERK               |     7 |
+| SALESMAN            |     6 |
+| MANAGER             |     5 |
+| ANALYST             |     3 |
+| PRESIDENT           |     1 |
+| vice PRESIDENT      |     2 |
+| Network             |     1 |
++---------------------+-------+
+9 rows in set (0.04 sec)
+
+====================================================================================================================================
+
+Question 5: Display employee details who earn maximum and minimum salary.
+
+Query:  select ename,sal,deptno,job from emp where sal=(select max(sal) from emp) or sal=(select min(sal) from emp);
+
+Output: 
++-------+------+--------+----------------+
+| ename | sal  | deptno | job            |
++-------+------+--------+----------------+
+| SMITH |  800 |     20 | CLERK          |
+| KING  | 5000 |     10 | PRESIDENT      |
+| FRED  | 5000 |     20 | vice PRESIDENT |
++-------+------+--------+----------------+
+
+====================================================================================================================================
+
+Question 6: Print jobwise total salary.
+
+Query: SELECT JOB , SUM(SAL) TOTAL FROM EMP GROUP BY JOB;
+
+Output: 
+
++---------------------+-------+
+| JOB                 | TOTAL |
++---------------------+-------+
+| Compliance officers |  5250 |
+| Public Relation     |  3500 |
+| CLERK               | 11000 |
+| SALESMAN            |  9525 |
+| MANAGER             | 13675 |
+| ANALYST             |  7750 |
+| PRESIDENT           |  5000 |
+| vice PRESIDENT      |  6000 |
+| Network             |  2000 |
++---------------------+-------+
+9 rows in set (0.04 sec)
+
+====================================================================================================================================
+
+Question 7: Print department wise maximum salary.
+
+Query:  SELECT JOB, MAX(SAL) FROM EMP GROUP BY JOB;
+
+Output: 
+
++---------------------+----------+
+| JOB                 | MAX(SAL) |
++---------------------+----------+
+| Compliance officers |     1750 |
+| Public Relation     |     1750 |
+| CLERK               |     3350 |
+| SALESMAN            |     2575 |
+| MANAGER             |     4150 |
+| ANALYST             |     3000 |
+| PRESIDENT           |     5000 |
+| vice PRESIDENT      |     5000 |
+| Network             |     2000 |
++---------------------+----------+
+9 rows in set (0.00 sec)
+
+====================================================================================================================================
+
+Question 8:Print jobwise average salary.
+
+Query: SELECT JOB, AVG(SAL) FROM EMP GROUP BY JOB;
+
+Output: 
+
++---------------------+-----------+
+| JOB                 | AVG(SAL)  |
++---------------------+-----------+
+| Compliance officers | 1750.0000 |
+| Public Relation     | 1750.0000 |
+| CLERK               | 1571.4286 |
+| SALESMAN            | 1587.5000 |
+| MANAGER             | 2735.0000 |
+| ANALYST             | 2583.3333 |
+| PRESIDENT           | 5000.0000 |
+| vice PRESIDENT      | 3000.0000 |
+| Network             | 2000.0000 |
++---------------------+-----------+
+9 rows in set (0.04 sec)
+
+====================================================================================================================================
+
+Question 9: Print count of employee working in department 20.
+
+Query:  SELECT COUNT(*) COUNT FROM EMP GROUP BY DEPTNO HAVING DEPTNO=20;
+
+Output:
++-------+
+| COUNT |
++-------+
+|     8 |
++-------+
+1 row in set (0.04 sec)
+
+ 
+
+====================================================================================================================================
+
+Question 10: Print count of employee working in department 10 having job as MANAGER..
+
+Query:  SELECT COUNT(*) FROM EMP WHERE DEPTNO=10 GROUP BY JOB HAVING JOB='MANAGER';
+
+Output: 
+
++-------+--------+--------+-----------+------+------------+------+------+--------+---------+-------------+--------+------------+----------+
+| EMPNO | ENAME  | GENDER | JOB       | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME   | PWD    | PHONE      | isActive |
++-------+--------+--------+-----------+------+------------+------+------+--------+---------+-------------+--------+------------+----------+
+|  7415 | AARAV  | M      | CLERK     | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV       | NULL   | 7032300084 |        0 |
+|  7421 | THOMAS | M      | CLERK     | 7920 | 1981-07-19 | 1750 | NULL |     10 |       1 | THOMAS      | r50mpm | 7032300011 |        0 |
+|  7782 | CLARK  | M      | MANAGER   | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK       | r50mpm | 7032300001 |        1 |
+|  7839 | KING   | M      | PRESIDENT | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING        | r50mpm | 7132300081 |        1 |
+|  7934 | MILLER | M      | CLERK     | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE | r50mpm | 7132300055 |        0 |
++-------+--------+--------+-----------+------+------------+------+------+--------+---------+-------------+--------+------------+----------+
+
+====================================================================================================================================
+
+Question 11: Print count of employee working in department 20 having comm as null.
+
+Query:  SELECT COUNT(*) FROM EMP WHERE DEPTNO=20 AND COMM IS NULL;
+
+Output: 
++----------+
+| COUNT(*) |
++----------+
+|        8 |
++----------+
+
+====================================================================================================================================
+
+Question 12: Print names of employees working in ACCOUNTS department having maximum salary.
+
+Query: SELECT ENAME, JOB, SAL FROM EMP WHERE JOB='ACCOUNTS' AND SAL=( SELECT MAX(SAL) FROM EMP WHERE JOB='ACCOUNTS' ) ;
+
+Output: Empty set 
+
+====================================================================================================================================
+
+Question 13: Print employee details having salary less than average salary of MANAGER.
+
+Query:  SELECT * FROM EMP WHERE SAL<(SELECT AVG(SAL) FROM EMP WHERE JOB='MANAGER');
+
+Output: 
+
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME    | GENDER | JOB                 | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  6001 | GITA     | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | GITA         | sales@2017 | NULL       |        1 |
+|  6129 | VRUSHALI | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | VRUSHALI     | PUN@8877   | NULL       |        1 |
+|  6473 | SHARMIN  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | SHARMIN      | a12recmpm  | NULL       |        1 |
+|  6781 | BANDISH  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | BANDISH      | a12recmpm  | NULL       |        1 |
+|  7369 | SMITH    | M      | CLERK               | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE      | a12recmpm  | 7032300023 |        0 |
+|  7421 | THOMAS   | M      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     10 |       1 | THOMAS       | r50mpm     | 7032300011 |        0 |
+|  7499 | ALLEN    | M      | SALESMAN            | 7698 | 1981-02-20 | 1600 |  300 |     30 |       4 | ALWAYS TESTE | sales@2017 | 7032300096 |        1 |
+|  7521 | WARD     | M      | SALESMAN            | 7698 | 1981-02-22 | 1250 |  500 |     30 |       1 | WARD         | sales@2017 | 7132300034 |        1 |
+|  7654 | MARTIN   | M      | SALESMAN            | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER   | sales@2017 | 7132300050 |        1 |
+|  7782 | CLARK    | M      | MANAGER             | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK        | r50mpm     | 7032300001 |        1 |
+|  7844 | TURNER   | M      | SALESMAN            | 7698 | 1981-09-08 | 1500 |    0 |     30 |       5 | SAND DUST    | sales@2017 | NULL       |        1 |
+|  7876 | ADAMS    | M      | CLERK               | 7788 | 1983-01-12 | 1100 | NULL |     20 |       1 | CRAZY ANYONE | a12recmpm  | 7132300086 |        1 |
+|  7888 | Ruhan    | M      | Network             | 7888 | 1983-08-09 | 2000 | NULL |     60 |       1 | Ruhan        | BRD@1122   | NULL       |        1 |
+|  7889 | Neel     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 1000 | NULL |     60 |       0 | Neel         | BRD@1122   | NULL       |        1 |
+|  7900 | JAMES    | M      | CLERK               | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  7920 | GRASS    | M      | SALESMAN            | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS        | sales@2017 | NULL       |        1 |
+|  7934 | MILLER   | M      | CLERK               | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE  | r50mpm     | 7132300055 |        0 |
+|  7945 | AARUSH   | M      | SALESMAN            | 7902 | 1980-02-14 | 1350 | 2700 |     30 |    NULL | AARUSH       | ABCDEF     | NULL       |        0 |
+|  7949 | ALEX     | M      | MANAGER             | 7698 | 1982-01-24 | 1250 |  500 |     30 |       5 | QUARTERREST  | sales@2017 | 7156567183 |        1 |
+|  8433 | NATASHA  | F      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | NATASHA      | sales@2017 | NULL       |        1 |
+|  9400 | SANGITA  | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SANGITA      | NULL       | NULL       |        1 |
+|  9473 | SUPRIYA  | F      | ANALYST             | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SUPRIYA      | XYZ@1234   | NULL       |        1 |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+
+====================================================================================================================================
+
+Question 14: Give SQL statement to find the average annual salary per job in each dept. 
+
+Query:   SELECT JOB, AVG(SAL)*12 FROM EMP GROUP BY JOB;
+
+Output: 
+
++---------------------+-------------+
+| JOB                 | AVG(SAL)*12 |
++---------------------+-------------+
+| Compliance officers |  21000.0000 |
+| Public Relation     |  21000.0000 |
+| CLERK               |  18857.1429 |
+| SALESMAN            |  19050.0000 |
+| MANAGER             |  32820.0000 |
+| ANALYST             |  31000.0000 |
+| PRESIDENT           |  60000.0000 |
+| vice PRESIDENT      |  36000.0000 |
+| Network             |  24000.0000 |
++---------------------+-------------+
+
+====================================================================================================================================
+
+Question 15:  Count the number of people in the dept 30 who receive a salary and the no. of people who  receive comm. 
+
+Query:  SELECT COUNT(SAL) 'GET SALARY' , COUNT(COMM) 'GET COMM' FROM EMP WHERE DEPTNO=30;
+
+Output: 
+
++------------+----------+
+| GET SALARY | GET COMM |
++------------+----------+
+|         12 |        7 |
++------------+----------+
+
+====================================================================================================================================
+
+Question 16 :  Calculate the avg, min and max salary of those groups of employees having the job as CLERK or MANAGER. 
+
+Query:SELECT AVG(SAL) 'AVERAGE SALARY', MIN(SAL) 'MINIMUM SALARY' , MAX(SAL) 'MAXIMUM SALARY' FROM EMP WHERE JOB='CLERK' OR JOB='MANAGER';
+
+Output: 
++----------------+----------------+----------------+
+| AVERAGE SALARY | MINIMUM SALARY | MAXIMUM SALARY |
++----------------+----------------+----------------+
+|      2056.2500 |            800 |           4150 |
++----------------+----------------+----------------+
+
+====================================================================================================================================
+
+Question 17: Display the deptno of departments which have more than one CLERK.
+
+Query:  select deptno from emp where job='clerk' group by deptno having count(*)>1;
+
+Output: 
++--------+
+| deptno |
++--------+
+|     10 |
+|     20 |
+|     30 |
++--------+
+
+====================================================================================================================================
+
+Question 18:  List names and hiredates of employees who were hired in the month of December
+
+Query:  select ename,hiredate from emp where month(hiredate)=12;
+
+Output: 
+
++-------+------------+
+| ename | hiredate   |
++-------+------------+
+| SMITH | 1980-12-17 |
+| AARAV | 1981-12-31 |
+| SCOTT | 1982-12-09 |
+| JAMES | 1981-12-03 |
+| FORD  | 1981-12-03 |
++-------+------------+
+
+====================================================================================================================================
+
+Question 19: List names and hiredate of employees hired in the year 1980
+
+Query: select ename, hiredate from emp where year(hiredate)=1980;
+
+Output: 
+
++--------+------------+
+| ename  | hiredate   |
++--------+------------+
+| SMITH  | 1980-12-17 |
+| GRASS  | 1980-02-14 |
+| AARUSH | 1980-02-14 |
++--------+------------+
+
+====================================================================================================================================
+
+Question 20: Display names and jobs of the people separated by a hyphen. Capitalize the first character of name and job.
+
+Query: SELECT ENAME, JOB,
+    -> CONCAT_WS('-',
+    -> CONCAT(UCASE(LEFT(ENAME,1)), LCASE(SUBSTRING(ENAME,2))),
+    -> CONCAT(UCASE(LEFT(JOB,1)), LCASE(SUBSTRING(JOB,2)))) 'SEPARATEDBY(-)'
+    -> FROM EMP;
+
+Output: 
+
++----------+---------------------+------------------------------+
+| ENAME    | JOB                 | SEPARATEDBY(-)               |
++----------+---------------------+------------------------------+
+| GITA     | Compliance officers | Gita-Compliance officers     |
+| VRUSHALI | Compliance officers | Vrushali-Compliance officers |
+| SHARMIN  | Public Relation     | Sharmin-Public relation      |
+| BANDISH  | Public Relation     | Bandish-Public relation      |
+| SMITH    | CLERK               | Smith-Clerk                  |
+| AARAV    | CLERK               | Aarav-Clerk                  |
+| THOMAS   | CLERK               | Thomas-Clerk                 |
+| ALLEN    | SALESMAN            | Allen-Salesman               |
+| WARD     | SALESMAN            | Ward-Salesman                |
+| JONES    | MANAGER             | Jones-Manager                |
+| MARTIN   | SALESMAN            | Martin-Salesman              |
+| BLAKE    | MANAGER             | Blake-Manager                |
+| CLARK    | MANAGER             | Clark-Manager                |
+| SCOTT    | ANALYST             | Scott-Analyst                |
+| KING     | PRESIDENT           | King-President               |
+| FRED     | vice PRESIDENT      | Fred-Vice president          |
+| TURNER   | SALESMAN            | Turner-Salesman              |
+| ADAMS    | CLERK               | Adams-Clerk                  |
+| Ruhan    | Network             | Ruhan-Network                |
+| Neel     | vice PRESIDENT      | Neel-Vice president          |
+| JAMES    | CLERK               | James-Clerk                  |
+| FORD     | ANALYST             | Ford-Analyst                 |
+| HOFFMAN  | MANAGER             | Hoffman-Manager              |
+| GRASS    | SALESMAN            | Grass-Salesman               |
+| MILLER   | CLERK               | Miller-Clerk                 |
+| AARUSH   | SALESMAN            | Aarush-Salesman              |
+| ALEX     | MANAGER             | Alex-Manager                 |
+| NATASHA  | CLERK               | Natasha-Clerk                |
+| SANGITA  | Compliance officers | Sangita-Compliance officers  |
+| SUPRIYA  | ANALYST             | Supriya-Analyst              |
++----------+---------------------+------------------------------+
+
+====================================================================================================================================
+
+Question 21: List employee numbers, names and hiredates of the people working in the department number 20, display the hiredates in the dd/mm/yy format
+
+Query:    SELECT EMPNO, ENAME, HIREDATE, DATE_FORMAT(HIREDATE, '%d/%m/%y') 'DATE' FROM EMP WHERE DEPTNO=20;
+
+Output: 
+
++-------+---------+------------+----------+
+| EMPNO | ENAME   | HIREDATE   | DATE     |
++-------+---------+------------+----------+
+|  6473 | SHARMIN | 1981-07-19 | 19/07/81 |
+|  6781 | BANDISH | 1981-07-19 | 19/07/81 |
+|  7369 | SMITH   | 1980-12-17 | 17/12/80 |
+|  7566 | JONES   | 1981-04-02 | 02/04/81 |
+|  7788 | SCOTT   | 1982-12-09 | 09/12/82 |
+|  7840 | FRED    | 1983-08-09 | 09/08/83 |
+|  7876 | ADAMS   | 1983-01-12 | 12/01/83 |
+|  7902 | FORD    | 1981-12-03 | 03/12/81 |
++-------+---------+------------+----------+
+
+====================================================================================================================================
+
+
+Question 22: Find number of months the president has worked for the company.
+
+Query:  SELECT ENAME,JOB,HIREDATE, TIMESTAMPDIFF(MONTH,HIREDATE,CURDATE()) DATE FROM EMP WHERE JOB='PRESIDENT';
+
+Output: 
+
++-------+-----------+------------+------+
+| ENAME | JOB       | HIREDATE   | DATE |
++-------+-----------+------------+------+
+| KING  | PRESIDENT | 1981-11-17 |  533 |
++-------+-----------+------------+------+
+
+====================================================================================================================================
+
+Question 23: Find the day of the week on which SMITH joined
+
+Query:  SELECT ENAME, JOB, HIREDATE, DAYNAME(HIREDATE) DAY FROM EMP WHERE ENAME='SMITH';
+
+Output: 
+
++-------+-------+------------+-----------+
+| ENAME | JOB   | HIREDATE   | DAY       |
++-------+-------+------------+-----------+
+| SMITH | CLERK | 1980-12-17 | Wednesday |
++-------+-------+------------+-----------+
+
+====================================================================================================================================
+
+Question 24: Find the time of time of the day in which ADAMS joined
+
+Query: SELECT ENAME, JOB, HIREDATE, TIME(HIREDATE) TIME FROM EMP WHERE ENAME='ADAMS';
+
+Output: 
+
++-------+-------+------------+----------+
+| ENAME | JOB   | HIREDATE   | TIME     |
++-------+-------+------------+----------+
+| ADAMS | CLERK | 1983-01-12 | 00:00:00 |
++-------+-------+------------+----------+
+
+====================================================================================================================================
+
+Question 25: Find day of month on which KING joined
+
+Query:  SELECT ENAME, JOB, HIREDATE, DAY(HIREDATE) DAY FROM EMP WHERE ENAME='KING';
+
+Output: 
+
++-------+-----------+------------+------+
+| ENAME | JOB       | HIREDATE   | DAY  |
++-------+-----------+------------+------+
+| KING  | PRESIDENT | 1981-11-17 |   17 |
++-------+-----------+------------+------+
+
+====================================================================================================================================
+
+
+Question 26:Find out month on which MARTIN joined
+
+Query:   SELECT ENAME, JOB, HIREDATE, MONTH(HIREDATE) MONTH FROM EMP WHERE ENAME='MARTIN';
+
+Output: 
+
++--------+----------+------------+-------+
+| ENAME  | JOB      | HIREDATE   | MONTH |
++--------+----------+------------+-------+
+| MARTIN | SALESMAN | 1981-09-28 |     9 |
++--------+----------+------------+-------+
+
+====================================================================================================================================
+
+Question 27: Find out which quarter of the year the employees joined. Display their number and names as well
+
+Query: SELECT EMPNO, ENAME, JOB, HIREDATE, QUARTER(HIREDATE) 'QUARTER OF THE YEAR' FROM EMP;
+
+Output: 
+
++-------+----------+---------------------+------------+---------------------+
+| EMPNO | ENAME    | JOB                 | HIREDATE   | QUARTER OF THE YEAR |
++-------+----------+---------------------+------------+---------------------+
+|  6001 | GITA     | Compliance officers | 1981-07-19 |                   3 |
+|  6129 | VRUSHALI | Compliance officers | 1981-07-19 |                   3 |
+|  6473 | SHARMIN  | Public Relation     | 1981-07-19 |                   3 |
+|  6781 | BANDISH  | Public Relation     | 1981-07-19 |                   3 |
+|  7369 | SMITH    | CLERK               | 1980-12-17 |                   4 |
+|  7415 | AARAV    | CLERK               | 1981-12-31 |                   4 |
+|  7421 | THOMAS   | CLERK               | 1981-07-19 |                   3 |
+|  7499 | ALLEN    | SALESMAN            | 1981-02-20 |                   1 |
+|  7521 | WARD     | SALESMAN            | 1981-02-22 |                   1 |
+|  7566 | JONES    | MANAGER             | 1981-04-02 |                   2 |
+|  7654 | MARTIN   | SALESMAN            | 1981-09-28 |                   3 |
+|  7698 | BLAKE    | MANAGER             | 1981-05-01 |                   2 |
+|  7782 | CLARK    | MANAGER             | 1981-06-09 |                   2 |
+|  7788 | SCOTT    | ANALYST             | 1982-12-09 |                   4 |
+|  7839 | KING     | PRESIDENT           | 1981-11-17 |                   4 |
+|  7840 | FRED     | vice PRESIDENT      | 1983-08-09 |                   3 |
+|  7844 | TURNER   | SALESMAN            | 1981-09-08 |                   3 |
+|  7876 | ADAMS    | CLERK               | 1983-01-12 |                   1 |
+|  7888 | Ruhan    | Network             | 1983-08-09 |                   3 |
+|  7889 | Neel     | vice PRESIDENT      | 1983-08-09 |                   3 |
+|  7900 | JAMES    | CLERK               | 1981-12-03 |                   4 |
+|  7902 | FORD     | ANALYST             | 1981-12-03 |                   4 |
+|  7919 | HOFFMAN  | MANAGER             | 1982-03-24 |                   1 |
+|  7920 | GRASS    | SALESMAN            | 1980-02-14 |                   1 |
+|  7934 | MILLER   | CLERK               | 1982-01-23 |                   1 |
+|  7945 | AARUSH   | SALESMAN            | 1980-02-14 |                   1 |
+|  7949 | ALEX     | MANAGER             | 1982-01-24 |                   1 |
+|  8433 | NATASHA  | CLERK               | 1981-07-19 |                   3 |
+|  9400 | SANGITA  | Compliance officers | 1981-07-19 |                   3 |
+|  9473 | SUPRIYA  | ANALYST             | 1981-07-19 |                   3 |
++-------+----------+---------------------+------------+---------------------+
+
+====================================================================================================================================
+
+Question 28: Retrieve ANALYST records with the hiredate formatted as – ‘The 3rd of December 1984’
+
+Query: SELECT EMPNO, ENAME, JOB, HIREDATE, DATE_FORMAT(HIREDATE, 'The %D Of %M %Y') FROM EMP WHERE JOB='ANALYST';
+
+Output: 
+
++-------+---------+---------+------------+------------------------------------------+
+| EMPNO | ENAME   | JOB     | HIREDATE   | DATE_FORMAT(HIREDATE, 'The %D Of %M %Y') |
++-------+---------+---------+------------+------------------------------------------+
+|  7788 | SCOTT   | ANALYST | 1982-12-09 | The 9th Of December 1982                 |
+|  7902 | FORD    | ANALYST | 1981-12-03 | The 3rd Of December 1981                 |
+|  9473 | SUPRIYA | ANALYST | 1981-07-19 | The 19th Of July 1981                    |
++-------+---------+---------+------------+------------------------------------------+
+
+====================================================================================================================================
+
+Question 29: List all names, jobs, and a job classification number, which is to be assigned by you.  Translate the value started in each job field to a job classification number. 
+This is to be done as follows-
+A. CLERK
+B. MANAGER
+C. PRESIDENT
+D. OTHER
+
+Query:  SELECT ENAME,JOB ,
+    -> CASE
+    ->         WHEN job = 'CLERK' THEN 'A'
+    ->         WHEN job = 'MANAGER' THEN 'B'
+    ->         WHEN job = 'PRESIDENT' THEN 'C'
+    ->         ELSE 'D'
+    ->     END AS JOB_CLASSIFICATION
+    -> FROM emp;
+
+Output: 
+
++----------+---------------------+--------------------+
+| ENAME    | JOB                 | JOB_CLASSIFICATION |
++----------+---------------------+--------------------+
+| GITA     | Compliance officers | D                  |
+| VRUSHALI | Compliance officers | D                  |
+| SHARMIN  | Public Relation     | D                  |
+| BANDISH  | Public Relation     | D                  |
+| SMITH    | CLERK               | A                  |
+| AARAV    | CLERK               | A                  |
+| THOMAS   | CLERK               | A                  |
+| ALLEN    | SALESMAN            | D                  |
+| WARD     | SALESMAN            | D                  |
+| JONES    | MANAGER             | B                  |
+| MARTIN   | SALESMAN            | D                  |
+| BLAKE    | MANAGER             | B                  |
+| CLARK    | MANAGER             | B                  |
+| SCOTT    | ANALYST             | D                  |
+| KING     | PRESIDENT           | C                  |
+| FRED     | vice PRESIDENT      | D                  |
+| TURNER   | SALESMAN            | D                  |
+| ADAMS    | CLERK               | A                  |
+| Ruhan    | Network             | D                  |
+| Neel     | vice PRESIDENT      | D                  |
+| JAMES    | CLERK               | A                  |
+| FORD     | ANALYST             | D                  |
+| HOFFMAN  | MANAGER             | B                  |
+| GRASS    | SALESMAN            | D                  |
+| MILLER   | CLERK               | A                  |
+| AARUSH   | SALESMAN            | D                  |
+| ALEX     | MANAGER             | B                  |
+| NATASHA  | CLERK               | A                  |
+| SANGITA  | Compliance officers | D                  |
+| SUPRIYA  | ANALYST             | D                  |
++----------+---------------------+--------------------+
+
+====================================================================================================================================
+
+Question 30: Display the length of the longest employees name
+
+Query:  WITH CTE AS (SELECT ENAME, LENGTH(ENAME) LENGTH FROM EMP) SELECT * FROM CTE WHERE LENGTH=(SELECT MAX(LENGTH) FROM CTE);
+
+Output: 
+
++----------+--------+
+| ENAME    | LENGTH |
++----------+--------+
+| VRUSHALI |      8 |
++----------+--------+
+
+====================================================================================================================================
+
+Question 31: Write a query to list the length of service of the employees (of the form n years and M months).
+
+Query:  SELECT ENAME, JOB, concat(TIMESTAMPDIFF(YEAR, HIREDATE, CURDATE()), ' years and ', TIMESTAMPDIFF(MONTH, HIREDATE, CURDATE())%12 , ' months') 'LENGTH OF SERVICE' FROM EMP;
+
+Output: 
+
++----------+---------------------+------------------------+
+| ENAME    | JOB                 | LENGTH OF SERVICE      |
++----------+---------------------+------------------------+
+| GITA     | Compliance officers | 44 years and 9 months  |
+| VRUSHALI | Compliance officers | 44 years and 9 months  |
+| SHARMIN  | Public Relation     | 44 years and 9 months  |
+| BANDISH  | Public Relation     | 44 years and 9 months  |
+| SMITH    | CLERK               | 45 years and 4 months  |
+| AARAV    | CLERK               | 44 years and 3 months  |
+| THOMAS   | CLERK               | 44 years and 9 months  |
+| ALLEN    | SALESMAN            | 45 years and 2 months  |
+| WARD     | SALESMAN            | 45 years and 2 months  |
+| JONES    | MANAGER             | 45 years and 0 months  |
+| MARTIN   | SALESMAN            | 44 years and 7 months  |
+| BLAKE    | MANAGER             | 44 years and 11 months |
+| CLARK    | MANAGER             | 44 years and 10 months |
+| SCOTT    | ANALYST             | 43 years and 4 months  |
+| KING     | PRESIDENT           | 44 years and 5 months  |
+| FRED     | vice PRESIDENT      | 42 years and 8 months  |
+| TURNER   | SALESMAN            | 44 years and 7 months  |
+| ADAMS    | CLERK               | 43 years and 3 months  |
+| Ruhan    | Network             | 42 years and 8 months  |
+| Neel     | vice PRESIDENT      | 42 years and 8 months  |
+| JAMES    | CLERK               | 44 years and 4 months  |
+| FORD     | ANALYST             | 44 years and 4 months  |
+| HOFFMAN  | MANAGER             | 44 years and 1 months  |
+| GRASS    | SALESMAN            | 46 years and 2 months  |
+| MILLER   | CLERK               | 44 years and 3 months  |
+| AARUSH   | SALESMAN            | 46 years and 2 months  |
+| ALEX     | MANAGER             | 44 years and 3 months  |
+| NATASHA  | CLERK               | 44 years and 9 months  |
+| SANGITA  | Compliance officers | 44 years and 9 months  |
+| SUPRIYA  | ANALYST             | 44 years and 9 months  |
++----------+---------------------+------------------------+
+
+====================================================================================================================================
+
+Question 32: How many employees who are joined in 1985.
+
+Query: SELECT COUNT(*) FROM EMP1 WHERE YEAR(HIREDATE)=1985;
+
+Output: 
+
++----------+
+| COUNT(*) |
++----------+
+|        2 |
++----------+
+
+====================================================================================================================================
+
+Question 33: How many employees joined each month in 1985.
+
+Query: SELECT MONTH(HIREDATE) MONTH, COUNT(*) TOTAL FROM emp1 WHERE YEAR(HIREDATE) = 1985 GROUP BY MONTH(HIREDATE);
+
+Output: 
++-------+-------+
+| MONTH | TOTAL |
++-------+-------+
+|     1 |     2 |
++-------+-------+
+
+====================================================================================================================================
+
+
+Question 34: How many employees who are joined in March 1985.
+
+Query: SELECT COUNT(*) FROM EMP WHERE MONTH(HIREDATE)=3 AND YEAR(HIREDATE)=1985;
+
+Output: 
++----------+
+| COUNT(*) |
++----------+
+|        0 |
++----------+
+
+====================================================================================================================================
+Question 35: Find the total sales amount
+
+Query: SELECT SUM(AMOUNT) 'TOTAL AMOUNT' FROM SALES;
+
+Output: 
+
++--------------+
+| TOTAL AMOUNT |
++--------------+
+|     95263.00 |
++--------------+
+
+====================================================================================================================================
+
+
+Question 36: Find the customer-wise lowest and highest sales amount
+
+Query:  SELECT CUSTID, MAX(AMOUNT) 'HIGHEST SALES AMOUNT', MIN(AMOUNT) 'LOWEST SALES AMOUNT' FROM SALES GROUP BY CUSTID;
+
+Output: 
+
++--------+----------------------+---------------------+
+| CUSTID | HIGHEST SALES AMOUNT | LOWEST SALES AMOUNT |
++--------+----------------------+---------------------+
+|    100 |              2400.00 |               50.00 |
+|    101 |                58.00 |                8.40 |
+|    102 |             16569.00 |             2300.50 |
+|    103 |               450.00 |               24.00 |
+|    104 |              3000.00 |               24.00 |
+|    105 |             29000.00 |              340.00 |
+|    106 |               440.00 |                2.40 |
+|    107 |               280.00 |              180.00 |
+|    108 |              4800.00 |              440.00 |
++--------+----------------------+---------------------+
+
+====================================================================================================================================
+
+Question 37: Find product-wise lowest, highest and total sales.
+
+Query:  SELECT PRODID, MAX(AMOUNT) 'HIGHEST SALES AMOUNT', MIN(AMOUNT) 'LOWEST SALES AMOUNT', SUM(AMOUNT) 'TOTAL AMOUNT' , COUNT(*) 'TOTAL SALES' FROM SALES GROUP BY PRODID;
+
+Output: 
+
++--------+----------------------+---------------------+--------------+-------------+
+| PRODID | HIGHEST SALES AMOUNT | LOWEST SALES AMOUNT | TOTAL AMOUNT | TOTAL SALES |
++--------+----------------------+---------------------+--------------+-------------+
+| 102130 |              1703.40 |               34.00 |      2417.40 |           4 |
+| 100861 |              4500.00 |               84.00 |      8809.50 |           7 |
+| 100870 |              3306.00 |                8.40 |      5426.90 |           6 |
+| 100890 |             29000.00 |               50.00 |     29398.00 |           5 |
+| 100860 |             16569.00 |               35.00 |     22144.00 |           6 |
+| 200376 |              2400.00 |                2.40 |      3586.40 |           6 |
+| 100871 |              5600.00 |              250.00 |     10056.80 |           5 |
+| 101860 |              4800.00 |               24.00 |      7224.00 |           3 |
+| 101863 |              2500.00 |             1500.00 |      4000.00 |           2 |
+| 200380 |              1200.00 |              400.00 |      2200.00 |           3 |
++--------+----------------------+---------------------+--------------+-------------+
+
+====================================================================================================================================
+
+
+Question 38: Find department-wise average salary for all the departments employing more than three employees
+
+Query: SELECT JOB, AVG(SAL) 'AVERAGE SALARY' FROM EMP GROUP BY JOB HAVING COUNT(*)>3;
+
+Output: 
+
++----------+----------------+
+| JOB      | AVERAGE SALARY |
++----------+----------------+
+| CLERK    |      1571.4286 |
+| SALESMAN |      1587.5000 |
+| MANAGER  |      2735.0000 |
++----------+----------------+
+
+====================================================================================================================================
+
+Question 39: Find the customer-wise total sales for all the customers except ‘TKB SPORT SHOP’ who came to purchase various sports items maximum four times.
+
+Query: SELECT CUSTID, CUSTNAME, SUM(AMOUNT) 'TOTAL SALES' FROM SALES WHERE CUSTNAME<>'TKB SPORT SHOP' GROUP BY CUSTID HAVING COUNT(*)<=4;
+
+Output: 
+
++--------+---------------+-------------+
+| CUSTID | CUSTNAME      | TOTAL SALES |
++--------+---------------+-------------+
+|    102 | VOLLYRITE     |    27775.50 |
+|    106 | SHAPE UP      |      700.40 |
+|    107 | WOMENS SPORTS |      710.00 |
+|    108 | NORTH WOODS   |     6400.00 |
++--------+---------------+-------------+
+
+====================================================================================================================================
+
+Question 40: Display the highest, lowest, sum and average salary for all employees. Label the columns appropriately.
+
+Query:  SELECT MAX(SAL) 'HIGHEST SALARY', MIN(SAL) 'MINIMUM SALARY' , SUM(SAL) 'TOTAL SALARY', AVG(SAL) 'AVERAGE SALARY' FROM EMP ;
+
+Output: 
++----------------+----------------+--------------+----------------+
+| HIGHEST SALARY | MINIMUM SALARY | TOTAL SALARY | AVERAGE SALARY |
++----------------+----------------+--------------+----------------+
+|           5000 |            800 |        63700 |      2123.3333 |
++----------------+----------------+--------------+----------------+
+
+====================================================================================================================================
+
+Question 41: Modify the above query and display the output for each job type.
+
+Query: SELECT JOB, MAX(SAL) 'HIGHEST SALARY', MIN(SAL) 'MINIMUM SALARY' , SUM(SAL) 'TOTAL SALARY', AVG(SAL) 'AVERAGE SALARY' FROM EMP GROUP BY JOB ;
+
+Output: 
+
++---------------------+----------------+----------------+--------------+----------------+
+| JOB                 | HIGHEST SALARY | MINIMUM SALARY | TOTAL SALARY | AVERAGE SALARY |
++---------------------+----------------+----------------+--------------+----------------+
+| Compliance officers |           1750 |           1750 |         5250 |      1750.0000 |
+| Public Relation     |           1750 |           1750 |         3500 |      1750.0000 |
+| CLERK               |           3350 |            800 |        11000 |      1571.4286 |
+| SALESMAN            |           2575 |           1250 |         9525 |      1587.5000 |
+| MANAGER             |           4150 |           1250 |        13675 |      2735.0000 |
+| ANALYST             |           3000 |           1750 |         7750 |      2583.3333 |
+| PRESIDENT           |           5000 |           5000 |         5000 |      5000.0000 |
+| vice PRESIDENT      |           5000 |           1000 |         6000 |      3000.0000 |
+| Network             |           2000 |           2000 |         2000 |      2000.0000 |
++---------------------+----------------+----------------+--------------+----------------+
+
+====================================================================================================================================
+
+Question 42: List names of people who have salary less than the average salary for dept 20
+
+Query: SELECT ENAME FROM EMP WHERE SAL<(SELECT AVG(SAL) FROM EMP WHERE DEPTNO=20);
+
+Output: 
++----------+
+| ENAME    |
++----------+
+| GITA     |
+| VRUSHALI |
+| SHARMIN  |
+| BANDISH  |
+| SMITH    |
+| THOMAS   |
+| ALLEN    |
+| WARD     |
+| MARTIN   |
+| TURNER   |
+| ADAMS    |
+| Ruhan    |
+| Neel     |
+| JAMES    |
+| MILLER   |
+| AARUSH   |
+| ALEX     |
+| NATASHA  |
+| SANGITA  |
+| SUPRIYA  |
++----------+
+
+====================================================================================================================================
+Question 43: Find the average annual salary per job in each department.
+
+Query:  SELECT JOB, DEPTNO, AVG(SAL*12) 'AVERAGE ANNUAL SALARY' FROM EMP GROUP BY DEPTNO,JOB ;
+
+Output: 
++---------------------+--------+-----------------------+
+| JOB                 | DEPTNO | AVERAGE ANNUAL SALARY |
++---------------------+--------+-----------------------+
+| Compliance officers |     30 |            21000.0000 |
+| Compliance officers |     50 |            21000.0000 |
+| Public Relation     |     20 |            21000.0000 |
+| CLERK               |     20 |            11400.0000 |
+| CLERK               |     10 |            25600.0000 |
+| SALESMAN            |     30 |            19050.0000 |
+| MANAGER             |     20 |            35700.0000 |
+| MANAGER             |     30 |            33000.0000 |
+| MANAGER             |     10 |            29400.0000 |
+| ANALYST             |     20 |            36000.0000 |
+| PRESIDENT           |     10 |            60000.0000 |
+| vice PRESIDENT      |     20 |            60000.0000 |
+| Network             |     60 |            24000.0000 |
+| vice PRESIDENT      |     60 |            12000.0000 |
+| CLERK               |     30 |            16200.0000 |
+| ANALYST             |     50 |            21000.0000 |
++---------------------+--------+-----------------------+
+
+====================================================================================================================================
+
+
+Question 44: Count the number of people in department 30 who receive a salary and the number of people who receive a commission
+
+Query:  SELECT COUNT(SAL) 'GET SALARY' , COUNT(COMM) 'GET COMM' FROM EMP WHERE DEPTNO=30;
+
+Output: 
+
++------------+----------+
+| GET SALARY | GET COMM |
++------------+----------+
+|         12 |        7 |
++------------+----------+
+
+====================================================================================================================================
+
+Question 45: Compute the average, minimum and maximum salaries of these groups of employees having job as Clerk or manager, Display the job as well
+
+Query: SELECT  JOB, AVG(SAL) 'AVERAGE SALARY' , MIN(SAL) 'MINIMUM SALARY' , MAX(SAL) 'MAXIMUM SALARY' FROM EMP WHERE JOB IN ('CLERK','MANAGER') GROUP BY JOB;
+
+Output: 
+
++---------+----------------+----------------+----------------+
+| JOB     | AVERAGE SALARY | MINIMUM SALARY | MAXIMUM SALARY |
++---------+----------------+----------------+----------------+
+| CLERK   |      1571.4286 |            800 |           3350 |
+| MANAGER |      2735.0000 |           1250 |           4150 |
++---------+----------------+----------------+----------------+
+
+====================================================================================================================================
+
+Question 46: Write an SQL command that displays 2nd highest salary paid
+
+Query: SELECT MAX(SAL) FROM EMP WHERE SAL<(SELECT MAX(SAL) FROM EMP);
+
+Output: 
++----------+
+| MAX(SAL) |
++----------+
+|     4150 |
++----------+
+
+====================================================================================================================================
+
+Question 47: Write a query to find the employees who are earning the maximum salary in their departments.
+
+Query: SELECT JOB,  MAX(SAL) FROM EMP GROUP BY JOB;
+
+Output: 
++---------------------+----------+
+| JOB                 | MAX(SAL) |
++---------------------+----------+
+| Compliance officers |     1750 |
+| Public Relation     |     1750 |
+| CLERK               |     3350 |
+| SALESMAN            |     2575 |
+| MANAGER             |     4150 |
+| ANALYST             |     3000 |
+| PRESIDENT           |     5000 |
+| vice PRESIDENT      |     5000 |
+| Network             |     2000 |
++---------------------+----------+
+
+====================================================================================================================================
+
+Question 48: Write a query to find the salesman number (repid) who has achieved the maximum total sales among the entire salesman.
+
+Query:  SELECT repid FROM SALES GROUP BY REPID ORDER BY SUM(AMOUNT) DESC  ;
+
+Output: 
++-------+
+| repid |
++-------+
+|  7844 |
+|  7654 |
+|  7499 |
+|  7521 |
++-------+
+
+====================================================================================================================================
+
+Question 49: List the highest salary paid for each job.
+
+Query:  SELECT JOB, MAX(SAL) FROM EMP GROUP BY JOB;
+
+Output: 
+
++---------------------+----------+
+| JOB                 | MAX(SAL) |
++---------------------+----------+
+| Compliance officers |     1750 |
+| Public Relation     |     1750 |
+| CLERK               |     3350 |
+| SALESMAN            |     2575 |
+| MANAGER             |     4150 |
+| ANALYST             |     3000 |
+| PRESIDENT           |     5000 |
+| vice PRESIDENT      |     5000 |
+| Network             |     2000 |
++---------------------+----------+
+
+====================================================================================================================================
+
+Question 50: Find the most recently hired employee in each department.
+
+Query:  SELECT * FROM EMP e WHERE HIREDATE = (SELECT MAX(HIREDATE) FROM EMP WHERE DEPTNO = e.DEPTNO);
+
+Output: 
+
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+-------------+------------+------------+----------+
+| EMPNO | ENAME    | GENDER | JOB                 | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME   | PWD        | PHONE      | isActive |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+-------------+------------+------------+----------+
+|  6129 | VRUSHALI | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | VRUSHALI    | PUN@8877   | NULL       |        1 |
+|  7840 | FRED     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE  | a12recmpm  | NULL       |        1 |
+|  7888 | Ruhan    | M      | Network             | 7888 | 1983-08-09 | 2000 | NULL |     60 |       1 | Ruhan       | BRD@1122   | NULL       |        1 |
+|  7889 | Neel     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 1000 | NULL |     60 |       0 | Neel        | BRD@1122   | NULL       |        1 |
+|  7919 | HOFFMAN  | M      | MANAGER             | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL    | sales@2017 | NULL       |        1 |
+|  7934 | MILLER   | M      | CLERK               | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE | r50mpm     | 7132300055 |        0 |
+|  9400 | SANGITA  | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SANGITA     | NULL       | NULL       |        1 |
+|  9473 | SUPRIYA  | F      | ANALYST             | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SUPRIYA     | XYZ@1234   | NULL       |        1 |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+-------------+------------+------------+----------+
+8 rows in set (0.02 sec)
+
+
+====================================================================================================================================
+
+
+Question 51: In which year did most people join the company? Display the year and the number of employees.
+
+Query: SELECT COUNT(*) 'NUMBER OF EMPLOYEE' ,YEAR(HIREDATE) FROM EMP GROUP BY HIREDATE LIMIT 1;
+
+Output: 
++--------------------+----------------+
+| NUMBER OF EMPLOYEE | YEAR(HIREDATE) |
++--------------------+----------------+
+|                  8 |           1981 |
++--------------------+----------------+
+
+====================================================================================================================================
+
+Question 52:Write a query to display employee name whose name occurs only once in the table.
+
+Query:   SELECT ENAME FROM EMP GROUP BY ENAME HAVING COUNT(*)=1;
+
+Output:
++----------+
+| ENAME    |
++----------+
+| GITA     |
+| VRUSHALI |
+| SHARMIN  |
+| BANDISH  |
+| SMITH    |
+| AARAV    |
+| THOMAS   |
+| ALLEN    |
+| WARD     |
+| JONES    |
+| MARTIN   |
+| BLAKE    |
+| CLARK    |
+| SCOTT    |
+| KING     |
+| FRED     |
+| TURNER   |
+| ADAMS    |
+| Ruhan    |
+| Neel     |
+| JAMES    |
+| FORD     |
+| HOFFMAN  |
+| GRASS    |
+| MILLER   |
+| AARUSH   |
+| ALEX     |
+| NATASHA  |
+| SANGITA  |
+| SUPRIYA  |
++----------+
+
+====================================================================================================================================
+
+Question 53: Write a query to display all the details from dept table along with the no. of employee working in each dept.
+
+Query: SELECT D.DEPTNO, D.DNAME , COUNT(E.EMPNO) 'NUMBER OF EMPLOYEE' FROM DEPT D JOIN EMP E ON D.DEPTNO=E.DEPTNO GROUP BY DEPTNO ;
+
+Output:
+
++--------+------------+--------------------+
+| DEPTNO | DNAME      | NUMBER OF EMPLOYEE |
++--------+------------+--------------------+
+|     10 | ACCOUNTING |                  5 |
+|     20 | RESEARCH   |                  8 |
+|     30 | SALES      |                 12 |
+|     50 | HR         |                  3 |
+|     60 | IT         |                  2 |
++--------+------------+--------------------+
+
+====================================================================================================================================
+
+Question 54: Find out which department does not have any employees.
+
+Query: SELECT D.* FROM DEPT D LEFT JOIN EMP E ON D.DEPTNO=E.DEPTNO WHERE E.DEPTNO IS NULL;
+
+Output:
+
++--------+------------+--------+---------+------------+
+| DEPTNO | DNAME      | LOC    | PWD     | STARTEDON  |
++--------+------------+--------+---------+------------+
+|     40 | OPERATIONS | BOSTON | opr@123 | 12/07/1989 |
++--------+------------+--------+---------+------------+
+
+====================================================================================================================================
+
+Question 55: List out the no. of employees joined in every month in ascending order.
+
+Query:  SELECT COUNT(*) 'NO. OF EMPLOYEE' , MONTH(HIREDATE)%12 'MONTH' FROM EMP GROUP BY HIREDATE ORDER BY COUNT(*) ASC;
+
+Output: 
++-----------------+-------+
+| NO. OF EMPLOYEE | MONTH |
++-----------------+-------+
+|               1 |     0 |
+|               1 |     0 |
+|               1 |     2 |
+|               1 |     2 |
+|               1 |     4 |
+|               1 |     9 |
+|               1 |     5 |
+|               1 |     6 |
+|               1 |     0 |
+|               1 |    11 |
+|               1 |     9 |
+|               1 |     1 |
+|               1 |     3 |
+|               1 |     1 |
+|               1 |     1 |
+|               2 |     0 |
+|               2 |     2 |
+|               3 |     8 |
+|               8 |     7 |
++-----------------+-------+
+

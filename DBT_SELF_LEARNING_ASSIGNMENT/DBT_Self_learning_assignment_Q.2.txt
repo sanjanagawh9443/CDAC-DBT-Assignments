@@ -1,0 +1,245 @@
+
+Q.2)Defining Data Types for Columns Creating, Altering, Dropping Constraints Aggregate Functions:
+ SUM(), AVG(), COUNT(), MAX(), MIN(), COUNT(), Group By, Having Clause Using Like, Distinct, Order By, Between...And Comparing Nulls, Using IN/Not-In.
+ 
+  
+ Microsoft Windows [Version 10.0.26200.8524]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Sanjana>mysql --version
+mysql  Ver 8.0.45 for Win64 on x86_64 (MySQL Community Server - GPL)
+
+C:\Users\Sanjana>mysql -u root -p
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 88
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE dbt_self_learning2;
+Database changed
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| db3                |
+| dbt_self_learning  |
+| dbt_self_learning2 |
+| demobuild          |
+| information_schema |
+| my_new_data        |
+| myhibernate_db     |
+| mysql              |
+| performance_schema |
+| sanjanadb1         |
+| selflearning_dbt   |
+| sys                |
+| test               |
++--------------------+
+ 
+ mysql> CREATE TABLE courses (
+    ->     course_id INT PRIMARY KEY,
+    ->     course_name VARCHAR(100) NOT NULL UNIQUE,
+    ->     tuition_fee DECIMAL(8,2) NOT NULL,
+    ->     start_date DATE
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql>
+mysql>
+mysql> CREATE TABLE students (
+    ->     student_id INT PRIMARY KEY,
+    ->     first_name VARCHAR(50) NOT NULL,
+    ->     last_name VARCHAR(50) NOT NULL,
+    ->     email VARCHAR(100) UNIQUE,
+    ->     enrollment_date DATE DEFAULT (CURRENT_DATE),
+    ->     course_id INT
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> ALTER TABLE students
+    -> ADD CONSTRAINT fk_student_course
+    -> FOREIGN KEY (course_id) REFERENCES courses(course_id);
+Query OK, 0 rows affected (0.15 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE courses
+    -> ADD CONSTRAINT chk_positive_fee
+    -> CHECK (tuition_fee >= 0);
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE courses
+    -> DROP CONSTRAINT chk_positive_fee;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+mysql> ALTER TABLE courses
+    -> ADD CONSTRAINT chk_positive_fee
+    -> CHECK (tuition_fee >= 0);
+Query OK, 0 rows affected (0.11 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO courses VALUES
+    -> (10, 'Data Analytics 101', 1200.00, '2026-02-15'),
+    -> (20, 'Advanced Python Coding', 1500.00, '2026-03-01'),
+    -> (30, 'Web Development Bootcamp', 950.00, '2026-04-10');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO students VALUES
+    -> (1, 'Alice', 'Sharma', 'alice.s@edu.in', '2026-01-10', 10),
+    -> (2, 'Rahul', 'Verma', 'rahul.v@edu.in', '2026-01-12', 10),
+    -> (3, 'Priya', 'Singh', NULL, '2026-01-15', 20),
+    -> (4, 'Amit', 'Patel', 'amit.p@edu.in', '2026-01-20', 30),
+    -> (5, 'Sneha', 'Joshi', 'sneha.j@edu.in', '2026-01-22', 10),
+    -> (6, 'Vikram', 'Rao', 'vikram.r@edu.in', '2026-01-25', NULL);
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+
+
+mysql> SELECT course_id,
+    ->        COUNT(student_id) AS total_enrolled,
+    ->        MIN(enrollment_date) AS earliest_signup,
+    ->        MAX(enrollment_date) AS latest_signup
+    -> FROM students
+    -> WHERE course_id IS NOT NULL
+    -> GROUP BY course_id
+    -> HAVING COUNT(student_id) > 1;
++-----------+----------------+-----------------+---------------+
+| course_id | total_enrolled | earliest_signup | latest_signup |
++-----------+----------------+-----------------+---------------+
+|        10 |              3 | 2026-01-10      | 2026-01-22    |
++-----------+----------------+-----------------+---------------+
+1 row in set (0.05 sec)
+
+
+mysql> -- DISTINCT: Find unique course tracking codes used by students
+mysql> SELECT DISTINCT course_id FROM students ORDER BY course_id DESC;
++-----------+
+| course_id |
++-----------+
+|        30 |
+|        20 |
+|        10 |
+|      NULL |
++-----------+
+4 rows in set (0.00 sec)
+
+mysql> -- LIKE, BETWEEN...AND, ORDER BY: Match names, boundaries, and sort orders
+mysql> SELECT first_name, last_name, enrollment_date
+    -> FROM students
+    -> WHERE last_name LIKE 'S%'
+    ->   AND enrollment_date BETWEEN '2026-01-10' AND '2026-01-20'
+    -> ORDER BY enrollment_date DESC;
++------------+-----------+-----------------+
+| first_name | last_name | enrollment_date |
++------------+-----------+-----------------+
+| Priya      | Singh     | 2026-01-15      |
+| Alice      | Sharma    | 2026-01-10      |
++------------+-----------+-----------------+
+2 rows in set (0.01 sec)
+mysql> -- Comparing NULL data states
+mysql> SELECT first_name, last_name FROM students WHERE email IS NULL;
++------------+-----------+
+| first_name | last_name |
++------------+-----------+
+| Priya      | Singh     |
++------------+-----------+
+1 row in set (0.00 sec)
+
+
+mysql> -- Explicit Set Arrays using IN and NOT IN
+mysql> SELECT first_name, last_name, course_id
+    -> FROM students
+    -> WHERE course_id IN (20, 30);
++------------+-----------+-----------+
+| first_name | last_name | course_id |
++------------+-----------+-----------+
+| Priya      | Singh     |        20 |
+| Amit       | Patel     |        30 |
++------------+-----------+-----------+
+2 rows in set (0.00 sec)
+
+
+mysql>
+mysql> SELECT course_id,
+    ->        COUNT(student_id) AS total_students,
+    ->        SUM(student_id) AS sum_of_ids,
+    ->        AVG(student_id) AS avg_student_id,
+    ->        MIN(enrollment_date) AS earliest_signup,
+    ->        MAX(enrollment_date) AS latest_signup
+    -> FROM students
+    -> WHERE course_id IS NOT NULL
+    -> GROUP BY course_id
+    -> HAVING COUNT(student_id) > 1;
++-----------+----------------+------------+----------------+-----------------+---------------+
+| course_id | total_students | sum_of_ids | avg_student_id | earliest_signup | latest_signup |
++-----------+----------------+------------+----------------+-----------------+---------------+
+|        10 |              3 |          8 |         2.6667 | 2026-01-10      | 2026-01-22    |
++-----------+----------------+------------+----------------+-----------------+---------------+
+
+mysql> SELECT DISTINCT course_id
+    -> FROM students
+    -> ORDER BY course_id DESC;
++-----------+
+| course_id |
++-----------+
+|        30 |
+|        20 |
+|        10 |
+|      NULL |
++-----------+
+4 rows in set (0.00 sec)
+
+
+mysql> SELECT first_name, last_name, enrollment_date
+    -> FROM students
+    -> WHERE last_name LIKE 'S%'
+    ->   AND enrollment_date BETWEEN '2026-01-10' AND '2026-01-20'
+    -> ORDER BY enrollment_date DESC;
++------------+-----------+-----------------+
+| first_name | last_name | enrollment_date |
++------------+-----------+-----------------+
+| Priya      | Singh     | 2026-01-15      |
+| Alice      | Sharma    | 2026-01-10      |
++------------+-----------+-----------------+
+
+mysql> -- Find students with an assigned course
+mysql> SELECT first_name, last_name FROM students WHERE course_id IS NOT NULL;
++------------+-----------+
+| first_name | last_name |
++------------+-----------+
+| Alice      | Sharma    |
+| Rahul      | Verma     |
+| Sneha      | Joshi     |
+| Priya      | Singh     |
+| Amit       | Patel     |
++------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> -- Find students outside target courses (20, 30) while omitting completely unassigned students
+mysql> SELECT first_name, last_name, course_id FROM students WHERE course_id NOT IN (20, 30) AND course_id IS NOT NULL;
++------------+-----------+-----------+
+| first_name | last_name | course_id |
++------------+-----------+-----------+
+| Alice      | Sharma    |        10 |
+| Rahul      | Verma     |        10 |
+| Sneha      | Joshi     |        10 |
++------------+-----------+-----------+
+
+
+
+
+
+
+

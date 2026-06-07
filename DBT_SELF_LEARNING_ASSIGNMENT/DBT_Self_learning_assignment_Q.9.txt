@@ -1,0 +1,656 @@
+
+Q.9)Using MongoDB Shell and Compass Creating database, Connecting to a database, Creating Collections Performing CRUD operations MongoDB:
+Complex Read Using Operators, Sorting Operations, Creating Indexes. 
+
+PowerShell 7.6.2
+PS C:\Users\dines> mongosh --host=localhost --port=27017
+Current Mongosh Log ID: 6a1deb1562be772b3cabc113
+Connecting to:          mongodb://localhost:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:          8.2.5
+Using Mongosh:          2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-06-02T00:09:15.644+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use dbt_sl_q9
+switched to db dbt_sl_q9
+dbt_sl_q9> db
+dbt_sl_q9
+dbt_sl_q9> db.createCollection("students")
+{ ok: 1 }
+dbt_sl_q9> db.createCollection("courses")
+{ ok: 1 }
+dbt_sl_q9> db.createCollection("enrollments")
+{ ok: 1 }
+dbt_sl_q9> show collections
+courses
+enrollments
+students
+dbt_sl_q9> db.students.findOne()
+null
+dbt_sl_q9> db.students.insertMany([
+| {
+|     studentId: 101,
+|     name: "Aarav",
+|     age: 20,
+|     department: "Computer Science",
+|     city: "Vadodara",
+|     cgpa: 8.7
+| },
+| {
+|     studentId: 102,
+|     name: "Priya",
+|     age: 21,
+|     department: "Information Technology",
+|     city: "Ahmedabad",
+|     cgpa: 9.1
+| },
+| {
+|     studentId: 103,
+|     name: "Rahul",
+|     age: 19,
+|     department: "Computer Science",
+|     city: "Surat",
+|     cgpa: 7.9
+| },
+| {
+|     studentId: 104,
+|     name: "Neha",
+|     age: 22,
+|     department: "Electronics",
+|     city: "Vadodara",
+|     cgpa: 8.4
+| }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1deb5f62be772b3cabc114'),
+    '1': ObjectId('6a1deb5f62be772b3cabc115'),
+    '2': ObjectId('6a1deb5f62be772b3cabc116'),
+    '3': ObjectId('6a1deb5f62be772b3cabc117')
+  }
+}
+dbt_sl_q9> db.courses.insertMany([
+| {
+|     courseId: "C101",
+|     courseName: "Database Management System",
+|     credits: 4
+| },
+| {
+|     courseId: "C102",
+|     courseName: "Data Structures",
+|     credits: 3
+| },
+| {
+|     courseId: "C103",
+|     courseName: "Operating Systems",
+|     credits: 4
+| }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1deb6962be772b3cabc118'),
+    '1': ObjectId('6a1deb6962be772b3cabc119'),
+    '2': ObjectId('6a1deb6962be772b3cabc11a')
+  }
+}
+dbt_sl_q9> db.enrollments.insertMany([
+| {
+|     studentId: 101,
+|     courseId: "C101",
+|     semester: 4
+| },
+| {
+|     studentId: 102,
+|     courseId: "C102",
+|     semester: 4
+| },
+| {
+|     studentId: 103,
+|     courseId: "C103",
+|     semester: 3
+| }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1deb6f62be772b3cabc11b'),
+    '1': ObjectId('6a1deb6f62be772b3cabc11c'),
+    '2': ObjectId('6a1deb6f62be772b3cabc11d')
+  }
+}
+dbt_sl_q9> db.students.find()
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 8.7
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc116'),
+    studentId: 103,
+    name: 'Rahul',
+    age: 19,
+    department: 'Computer Science',
+    city: 'Surat',
+    cgpa: 7.9
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc117'),
+    studentId: 104,
+    name: 'Neha',
+    age: 22,
+    department: 'Electronics',
+    city: 'Vadodara',
+    cgpa: 8.4
+  }
+]
+dbt_sl_q9> db.students.find().pretty()
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 8.7
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc116'),
+    studentId: 103,
+    name: 'Rahul',
+    age: 19,
+    department: 'Computer Science',
+    city: 'Surat',
+    cgpa: 7.9
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc117'),
+    studentId: 104,
+    name: 'Neha',
+    age: 22,
+    department: 'Electronics',
+    city: 'Vadodara',
+    cgpa: 8.4
+  }
+]
+dbt_sl_q9> db.students.findOne({studentId:101})
+{
+  _id: ObjectId('6a1deb5f62be772b3cabc114'),
+  studentId: 101,
+  name: 'Aarav',
+  age: 20,
+  department: 'Computer Science',
+  city: 'Vadodara',
+  cgpa: 8.7
+}
+dbt_sl_q9> db.students.updateOne(
+|     {studentId:101},
+|     {$set:{cgpa:9.0}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+dbt_sl_q9> db.students.find({studentId:101})
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9
+  }
+]
+dbt_sl_q9> db.students.updateMany(
+|     {city:"Vadodara"},
+|     {$set:{state:"Gujarat"}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+dbt_sl_q9> db.students.deleteOne(
+|     {studentId:104}
+| )
+{ acknowledged: true, deletedCount: 1 }
+dbt_sl_q9> db.students.deleteMany(
+|     {department:"Electronics"}
+| )
+{ acknowledged: true, deletedCount: 0 }
+dbt_sl_q9> db.students.find(
+|     {cgpa:{$gt:8}}
+| )
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  }
+]
+dbt_sl_q9> db.students.find(
+|     {age:{$lt:21}}
+| )
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc116'),
+    studentId: 103,
+    name: 'Rahul',
+    age: 19,
+    department: 'Computer Science',
+    city: 'Surat',
+    cgpa: 7.9
+  }
+]
+dbt_sl_q9> db.students.find(
+|     {cgpa:{$gte:8.5}}
+| )
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  }
+]
+dbt_sl_q9> db.students.find(
+|     {city:{$ne:"Surat"}}
+| )
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  }
+]
+dbt_sl_q9> db.students.find(
+| {
+|     city:{
+|         $in:["Vadodara","Ahmedabad"]
+|     }
+| }
+| )
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  }
+]
+dbt_sl_q9> db.students.find({
+| $and:[
+|     {department:"Computer Science"},
+|     {cgpa:{$gt:8}}
+| ]
+| })
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  }
+]
+dbt_sl_q9> db.students.find({
+| $or:[
+|     {city:"Surat"},
+|     {city:"Ahmedabad"}
+| ]
+| })
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc116'),
+    studentId: 103,
+    name: 'Rahul',
+    age: 19,
+    department: 'Computer Science',
+    city: 'Surat',
+    cgpa: 7.9
+  }
+]
+dbt_sl_q9> db.students.find(
+| {
+|     name:/^A/
+| })
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  }
+]
+dbt_sl_q9> db.students.find(
+| {},
+| {
+|     _id:0,
+|     name:1,
+|     cgpa:1
+| })
+[
+  { name: 'Aarav', cgpa: 9 },
+  { name: 'Priya', cgpa: 9.1 },
+  { name: 'Rahul', cgpa: 7.9 }
+]
+dbt_sl_q9> db.students.find().sort(
+| {
+|     cgpa:1
+| })
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc116'),
+    studentId: 103,
+    name: 'Rahul',
+    age: 19,
+    department: 'Computer Science',
+    city: 'Surat',
+    cgpa: 7.9
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  }
+]
+dbt_sl_q9> db.students.find().sort(
+| {
+|     cgpa:-1
+| })
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc116'),
+    studentId: 103,
+    name: 'Rahul',
+    age: 19,
+    department: 'Computer Science',
+    city: 'Surat',
+    cgpa: 7.9
+  }
+]
+dbt_sl_q9> db.students.find().sort(
+| {
+|     name:1
+| })
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc116'),
+    studentId: 103,
+    name: 'Rahul',
+    age: 19,
+    department: 'Computer Science',
+    city: 'Surat',
+    cgpa: 7.9
+  }
+]
+dbt_sl_q9> db.students.find()
+| .sort({cgpa:-1})
+| .limit(1)
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  }
+]
+dbt_sl_q9> db.students.createIndex(
+| {
+|     studentId:1
+| })
+studentId_1
+dbt_sl_q9> db.students.createIndex(
+| {
+|     department:1,
+|     cgpa:-1
+| })
+department_1_cgpa_-1
+dbt_sl_q9> db.students.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { studentId: 1 }, name: 'studentId_1' },
+  {
+    v: 2,
+    key: { department: 1, cgpa: -1 },
+    name: 'department_1_cgpa_-1'
+  }
+]
+dbt_sl_q9> db.students.countDocuments()
+3
+dbt_sl_q9> db.students.find().limit(2)
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc114'),
+    studentId: 101,
+    name: 'Aarav',
+    age: 20,
+    department: 'Computer Science',
+    city: 'Vadodara',
+    cgpa: 9,
+    state: 'Gujarat'
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  }
+]
+dbt_sl_q9> db.students.find().skip(1)
+[
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc115'),
+    studentId: 102,
+    name: 'Priya',
+    age: 21,
+    department: 'Information Technology',
+    city: 'Ahmedabad',
+    cgpa: 9.1
+  },
+  {
+    _id: ObjectId('6a1deb5f62be772b3cabc116'),
+    studentId: 103,
+    name: 'Rahul',
+    age: 19,
+    department: 'Computer Science',
+    city: 'Surat',
+    cgpa: 7.9
+  }
+]
+dbt_sl_q9> db.enrollments.drop()
+true
+dbt_sl_q9> show collections
+courses
+students
+dbt_sl_q9> db.courses.drop()
+true
+dbt_sl_q9> show collections
+students
+dbt_sl_q9> db.students.drop()
+true
+dbt_sl_q9> show collections
+
+dbt_sl_q9> db.dropDatabase()
+{ ok: 1, dropped: 'dbt_sl_q9' }
+dbt_sl_q9> show dbs
+admin    40.00 KiB
+config  108.00 KiB
+local   180.00 KiB
+dbt_sl_q9>
+

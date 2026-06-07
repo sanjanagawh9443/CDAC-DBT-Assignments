@@ -1,0 +1,1504 @@
+Question 1: List names of employees whose job is MANAGER.
+
+Query: 	 SELECT * FROM EMP WHERE JOB='MANAGER';
+
+Output: 
+
++-------+---------+--------+---------+------+------------+------+------+--------+---------+-------------+------------+------------+----------+
+| EMPNO | ENAME   | GENDER | JOB     | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME   | PWD        | PHONE      | isActive |
++-------+---------+--------+---------+------+------------+------+------+--------+---------+-------------+------------+------------+----------+
+|  7566 | JONES   | M      | MANAGER | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB   | a12recmpm  | 7132300039 |        1 |
+|  7698 | BLAKE   | M      | MANAGER | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN     | sales@2017 | 7132300027 |        1 |
+|  7782 | CLARK   | M      | MANAGER | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK       | r50mpm     | 7032300001 |        1 |
+|  7919 | HOFFMAN | M      | MANAGER | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL    | sales@2017 | NULL       |        1 |
+|  7949 | ALEX    | M      | MANAGER | 7698 | 1982-01-24 | 1250 |  500 |     30 |       5 | QUARTERREST | sales@2017 | 7156567183 |        1 |
++-------+---------+--------+---------+------+------------+------+------+--------+---------+-------------+------------+------------+----------+
+5 rows in set (0.06 sec)
+
+===================================================================================================================================
+
+
+Question 2: List names of employee having salary greater than equal to 3000.
+
+Query: 	 SELECT * FROM EMP WHERE SAL>=3000;
+
+OUTPUT:
+
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+| EMPNO | ENAME   | GENDER | JOB            | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME  | PWD        | PHONE      | isActive |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+|  7415 | AARAV   | M      | CLERK          | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV      | NULL       | 7032300084 |        0 |
+|  7788 | SCOTT   | M      | ANALYST        | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND | a12recmpm  | NULL       |        1 |
+|  7839 | KING    | M      | PRESIDENT      | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING       | r50mpm     | 7132300081 |        1 |
+|  7840 | FRED    | M      | vice PRESIDENT | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE | a12recmpm  | NULL       |        1 |
+|  7902 | FORD    | M      | ANALYST        | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO    | a12recmpm  | NULL       |        0 |
+|  7919 | HOFFMAN | M      | MANAGER        | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL   | sales@2017 | NULL       |        1 |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+6 rows in set (0.04 sec)
+
+
+======================================================================================================================================
+
+
+Question 3:	List all employees having ‘A’ as second letter in their names.
+
+Query:  SELECT * FROM EMP WHERE ENAME LIKE '_A%';
+
+Output:	
+
++-------+---------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME   | GENDER | JOB                 | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+---------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  6781 | BANDISH | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | BANDISH      | a12recmpm  | NULL       |        1 |
+|  7415 | AARAV   | M      | CLERK               | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV        | NULL       | 7032300084 |        0 |
+|  7521 | WARD    | M      | SALESMAN            | 7698 | 1981-02-22 | 1250 |  500 |     30 |       1 | WARD         | sales@2017 | 7132300034 |        1 |
+|  7654 | MARTIN  | M      | SALESMAN            | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER   | sales@2017 | 7132300050 |        1 |
+|  7900 | JAMES   | M      | CLERK               | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  7945 | AARUSH  | M      | SALESMAN            | 7902 | 1980-02-14 | 1350 | 2700 |     30 |    NULL | AARUSH       | ABCDEF     | NULL       |        0 |
+|  8433 | NATASHA | F      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | NATASHA      | sales@2017 | NULL       |        1 |
+|  9400 | SANGITA | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SANGITA      | NULL       | NULL       |        1 |
++-------+---------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+8 rows in set (0.00 sec)
+
+======================================================================================================================================
+
+
+Question 4:	List the Employee Number, Name, Hiredate and Job Title of the Employees in the Department 10.
+
+Query: SELECT EMPNO, ENAME, HIREDATE , JOB FROM EMP WHERE DEPTNO=10;
+
+Output:
+
++-------+--------+------------+-----------+
+| EMPNO | ENAME  | HIREDATE   | JOB       |
++-------+--------+------------+-----------+
+|  7415 | AARAV  | 1981-12-31 | CLERK     |
+|  7421 | THOMAS | 1981-07-19 | CLERK     |
+|  7782 | CLARK  | 1981-06-09 | MANAGER   |
+|  7839 | KING   | 1981-11-17 | PRESIDENT |
+|  7934 | MILLER | 1982-01-23 | CLERK     |
++-------+--------+------------+-----------+
+5 rows in set (0.03 sec)
+
+
+======================================================================================================================================
+
+
+Question 5: Display the details of those Employees who earn a monthly Salary of more than 2000.
+
+Query:   SELECT * FROM EMP WHERE SAL>2000;
+
+Output: 
+
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+| EMPNO | ENAME   | GENDER | JOB            | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME  | PWD        | PHONE      | isActive |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+|  7415 | AARAV   | M      | CLERK          | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV      | NULL       | 7032300084 |        0 |
+|  7566 | JONES   | M      | MANAGER        | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB  | a12recmpm  | 7132300039 |        1 |
+|  7698 | BLAKE   | M      | MANAGER        | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN    | sales@2017 | 7132300027 |        1 |
+|  7782 | CLARK   | M      | MANAGER        | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK      | r50mpm     | 7032300001 |        1 |
+|  7788 | SCOTT   | M      | ANALYST        | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND | a12recmpm  | NULL       |        1 |
+|  7839 | KING    | M      | PRESIDENT      | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING       | r50mpm     | 7132300081 |        1 |
+|  7840 | FRED    | M      | vice PRESIDENT | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE | a12recmpm  | NULL       |        1 |
+|  7902 | FORD    | M      | ANALYST        | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO    | a12recmpm  | NULL       |        0 |
+|  7919 | HOFFMAN | M      | MANAGER        | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL   | sales@2017 | NULL       |        1 |
+|  7920 | GRASS   | M      | SALESMAN       | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS      | sales@2017 | NULL       |        1 |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+10 rows in set (0.00 sec)
+
+======================================================================================================================================
+
+
+QUESTION 6: Display the names of all Employees from Department 10 and 20 whose name start with “A” and ends with “B”.
+
+Query:select * from emp where deptno in (10,20) and ename like ('a%b');
+
+Output: Empty set 
+
+
+======================================================================================================================================
+
+Question 7: Display the details of the employees who have joined on 21-DEC-1990.
+
+Query:	 SELECT * FROM EMP WHERE HIREDATE='1990-12-21';
+
+Output:		Empty set (0.00 sec)
+
+
+======================================================================================================================================
+
+
+Question 8: Display the Employee Code, Name, Job & Annual Salary for all Employees belonging to Department Number 10.
+
+Query:  SELECT EMPNO, ENAME, JOB, SAL*12 SAL FROM EMP WHERE DEPTNO=10;
+Output:  
++-------+--------+-----------+-------+
+| EMPNO | ENAME  | JOB       | SAL   |
++-------+--------+-----------+-------+
+|  7415 | AARAV  | CLERK     | 40200 |
+|  7421 | THOMAS | CLERK     | 21000 |
+|  7782 | CLARK  | MANAGER   | 29400 |
+|  7839 | KING   | PRESIDENT | 60000 |
+|  7934 | MILLER | CLERK     | 15600 |
++-------+--------+-----------+-------+
+
+======================================================================================================================================
+
+
+Question 9: Display the details of the Employees who earn an Annual salary of more than 25000. Sort the records in the descending order of Salary.
+
+Query: SELECT * FROM EMP WHERE SAL*12>25000 ORDER BY SAL DESC;
+
+Output: 
+
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+| EMPNO | ENAME   | GENDER | JOB            | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME  | PWD        | PHONE      | isActive |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+|  7839 | KING    | M      | PRESIDENT      | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING       | r50mpm     | 7132300081 |        1 |
+|  7840 | FRED    | M      | vice PRESIDENT | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE | a12recmpm  | NULL       |        1 |
+|  7919 | HOFFMAN | M      | MANAGER        | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL   | sales@2017 | NULL       |        1 |
+|  7415 | AARAV   | M      | CLERK          | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV      | NULL       | 7032300084 |        0 |
+|  7788 | SCOTT   | M      | ANALYST        | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND | a12recmpm  | NULL       |        1 |
+|  7902 | FORD    | M      | ANALYST        | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO    | a12recmpm  | NULL       |        0 |
+|  7566 | JONES   | M      | MANAGER        | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB  | a12recmpm  | 7132300039 |        1 |
+|  7698 | BLAKE   | M      | MANAGER        | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN    | sales@2017 | 7132300027 |        1 |
+|  7920 | GRASS   | M      | SALESMAN       | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS      | sales@2017 | NULL       |        1 |
+|  7782 | CLARK   | M      | MANAGER        | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK      | r50mpm     | 7032300001 |        1 |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+10 rows in set (0.02 sec)
+
+
+======================================================================================================================================
+
+
+Question 10: Display the names of Employees whose names contain the character “F”.
+
+Query:SELECT ENAME FROM EMP WHERE ENAME LIKE '%F%';
+
+Output: 
+
++---------+
+| ENAME   |
++---------+
+| FRED    |
+| FORD    |
+| HOFFMAN |
++---------+
+3 rows in set (0.01 sec)
+
+========================================================================================================================================
+
+
+Question 11: Display the Employee Code, Name, Job & Annual Salary for all Employees belonging to Department Number 10.
+
+Query:  SELECT EMPNO, ENAME, JOB, SAL*12 SAL FROM EMP WHERE DEPTNO=10;
+
+Output: 
+
++-------+--------+-----------+-------+
+| EMPNO | ENAME  | JOB       | SAL   |
++-------+--------+-----------+-------+
+|  7415 | AARAV  | CLERK     | 40200 |
+|  7421 | THOMAS | CLERK     | 21000 |
+|  7782 | CLARK  | MANAGER   | 29400 |
+|  7839 | KING   | PRESIDENT | 60000 |
+|  7934 | MILLER | CLERK     | 15600 |
++-------+--------+-----------+-------+
+5 rows in set (0.01 sec)
+
+
+========================================================================================================================================
+
+Question 12:Display the details of the Employees who earn an Annual salary of more than 25000. Sort the records in the descending order of Salary.
+
+
+Query: SELECT * FROM EMP WHERE SAL*12>25000 ORDER BY SAL DESC;
+
+Output: 
+
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+| EMPNO | ENAME   | GENDER | JOB            | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME  | PWD        | PHONE      | isActive |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+|  7839 | KING    | M      | PRESIDENT      | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING       | r50mpm     | 7132300081 |        1 |
+|  7840 | FRED    | M      | vice PRESIDENT | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE | a12recmpm  | NULL       |        1 |
+|  7919 | HOFFMAN | M      | MANAGER        | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL   | sales@2017 | NULL       |        1 |
+|  7415 | AARAV   | M      | CLERK          | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV      | NULL       | 7032300084 |        0 |
+|  7788 | SCOTT   | M      | ANALYST        | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND | a12recmpm  | NULL       |        1 |
+|  7902 | FORD    | M      | ANALYST        | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO    | a12recmpm  | NULL       |        0 |
+|  7566 | JONES   | M      | MANAGER        | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB  | a12recmpm  | 7132300039 |        1 |
+|  7698 | BLAKE   | M      | MANAGER        | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN    | sales@2017 | 7132300027 |        1 |
+|  7920 | GRASS   | M      | SALESMAN       | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS      | sales@2017 | NULL       |        1 |
+|  7782 | CLARK   | M      | MANAGER        | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK      | r50mpm     | 7032300001 |        1 |
++-------+---------+--------+----------------+------+------------+------+------+--------+---------+------------+------------+------------+----------+
+10 rows in set (0.02 sec)
+
+========================================================================================================================================
+
+Question 13: Display the names of Employees whose names contain the character “F”.
+
+Query: SELECT ENAME FROM EMP WHERE ENAME LIKE '%F%';
+
+Output: 
+
++---------+
+| ENAME   |
++---------+
+| FRED    |
+| FORD    |
+| HOFFMAN |
++---------+
+3 rows in set (0.01 sec)
+
+
+========================================================================================================================================
+
+
+Question 14: Display the Names and Numbers of all Departments in the descending order of the Department Names.
+
+Query:  SELECT EMPNO, ENAME, JOB, DEPTNO FROM EMP ORDER BY JOB DESC;
+
+Output:
+
+ +-------+----------+---------------------+--------+
+| EMPNO | ENAME    | JOB                 | DEPTNO |
++-------+----------+---------------------+--------+
+|  7840 | FRED     | vice PRESIDENT      |     20 |
+|  7889 | Neel     | vice PRESIDENT      |     60 |
+|  7499 | ALLEN    | SALESMAN            |     30 |
+|  7521 | WARD     | SALESMAN            |     30 |
+|  7654 | MARTIN   | SALESMAN            |     30 |
+|  7844 | TURNER   | SALESMAN            |     30 |
+|  7920 | GRASS    | SALESMAN            |     30 |
+|  7945 | AARUSH   | SALESMAN            |     30 |
+|  6473 | SHARMIN  | Public Relation     |     20 |
+|  6781 | BANDISH  | Public Relation     |     20 |
+|  7839 | KING     | PRESIDENT           |     10 |
+|  7888 | Ruhan    | Network             |     60 |
+|  7566 | JONES    | MANAGER             |     20 |
+|  7698 | BLAKE    | MANAGER             |     30 |
+|  7782 | CLARK    | MANAGER             |     10 |
+|  7919 | HOFFMAN  | MANAGER             |     30 |
+|  7949 | ALEX     | MANAGER             |     30 |
+|  6001 | GITA     | Compliance officers |     30 |
+|  6129 | VRUSHALI | Compliance officers |     50 |
+|  9400 | SANGITA  | Compliance officers |     50 |
+|  7369 | SMITH    | CLERK               |     20 |
+|  7415 | AARAV    | CLERK               |     10 |
+|  7421 | THOMAS   | CLERK               |     10 |
+|  7876 | ADAMS    | CLERK               |     20 |
+|  7900 | JAMES    | CLERK               |     30 |
+|  7934 | MILLER   | CLERK               |     10 |
+|  8433 | NATASHA  | CLERK               |     30 |
+|  7788 | SCOTT    | ANALYST             |     20 |
+|  7902 | FORD     | ANALYST             |     20 |
+|  9473 | SUPRIYA  | ANALYST             |     50 |
++-------+----------+---------------------+--------+
+30 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 15: Display the Name, Employee Number, Designation and Salary of those Employees who earn a monthly salary of not less than 1000 and not more than 2000.
+
+Query:  SELECT EMPNO, ENAME, JOB, SAL FROM EMP WHERE SAL>1000 AND SAL<2000;
+
+Output:  
+
++-------+----------+---------------------+------+
+| EMPNO | ENAME    | JOB                 | SAL  |
++-------+----------+---------------------+------+
+|  6001 | GITA     | Compliance officers | 1750 |
+|  6129 | VRUSHALI | Compliance officers | 1750 |
+|  6473 | SHARMIN  | Public Relation     | 1750 |
+|  6781 | BANDISH  | Public Relation     | 1750 |
+|  7421 | THOMAS   | CLERK               | 1750 |
+|  7499 | ALLEN    | SALESMAN            | 1600 |
+|  7521 | WARD     | SALESMAN            | 1250 |
+|  7654 | MARTIN   | SALESMAN            | 1250 |
+|  7844 | TURNER   | SALESMAN            | 1500 |
+|  7876 | ADAMS    | CLERK               | 1100 |
+|  7934 | MILLER   | CLERK               | 1300 |
+|  7945 | AARUSH   | SALESMAN            | 1350 |
+|  7949 | ALEX     | MANAGER             | 1250 |
+|  8433 | NATASHA  | CLERK               | 1750 |
+|  9400 | SANGITA  | Compliance officers | 1750 |
+|  9473 | SUPRIYA  | ANALYST             | 1750 |
++-------+----------+---------------------+------+
+16 rows in set (0.01 sec)
+
+
+========================================================================================================================================
+
+Question 16: Find out the Bonus (Bonus 1.1% of Annual Salary) that every person will receive at the end of the year.
+
+Query:	SELECT ENAME, SAL*12 ANNUALSALARY , SAL*12*0.011 BONUS FROM EMP;
+
+Output: 
++----------+--------------+---------+
+| ENAME    | ANNUALSALARY | BONUS   |
++----------+--------------+---------+
+| GITA     |        21000 | 231.000 |
+| VRUSHALI |        21000 | 231.000 |
+| SHARMIN  |        21000 | 231.000 |
+| BANDISH  |        21000 | 231.000 |
+| SMITH    |         9600 | 105.600 |
+| AARAV    |        40200 | 442.200 |
+| THOMAS   |        21000 | 231.000 |
+| ALLEN    |        19200 | 211.200 |
+| WARD     |        15000 | 165.000 |
+| JONES    |        35700 | 392.700 |
+| MARTIN   |        15000 | 165.000 |
+| BLAKE    |        34200 | 376.200 |
+| CLARK    |        29400 | 323.400 |
+| SCOTT    |        36000 | 396.000 |
+| KING     |        60000 | 660.000 |
+| FRED     |        60000 | 660.000 |
+| TURNER   |        18000 | 198.000 |
+| ADAMS    |        13200 | 145.200 |
+| Ruhan    |        24000 | 264.000 |
+| Neel     |        12000 | 132.000 |
+| JAMES    |        11400 | 125.400 |
+| FORD     |        36000 | 396.000 |
+| HOFFMAN  |        49800 | 547.800 |
+| GRASS    |        30900 | 339.900 |
+| MILLER   |        15600 | 171.600 |
+| AARUSH   |        16200 | 178.200 |
+| ALEX     |        15000 | 165.000 |
+| NATASHA  |        21000 | 231.000 |
+| SANGITA  |        21000 | 231.000 |
+| SUPRIYA  |        21000 | 231.000 |
++----------+--------------+---------+
+30 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+
+Question 17: Display the Name, Job and Dept No. of all the Employees who either work in Department 30 or in Department 40.
+
+Query: SELECT ENAME, JOB , DEPTNO FROM EMP WHERE DEPTNO IN (30,40);
+
+Output: 
+	
++---------+---------------------+--------+
+| ENAME   | JOB                 | DEPTNO |
++---------+---------------------+--------+
+| GITA    | Compliance officers |     30 |
+| ALLEN   | SALESMAN            |     30 |
+| WARD    | SALESMAN            |     30 |
+| MARTIN  | SALESMAN            |     30 |
+| BLAKE   | MANAGER             |     30 |
+| TURNER  | SALESMAN            |     30 |
+| JAMES   | CLERK               |     30 |
+| HOFFMAN | MANAGER             |     30 |
+| GRASS   | SALESMAN            |     30 |
+| AARUSH  | SALESMAN            |     30 |
+| ALEX    | MANAGER             |     30 |
+| NATASHA | CLERK               |     30 |
++---------+---------------------+--------+
+12 rows in set (0.03 sec)
+
+
+========================================================================================================================================
+
+Question 18: Display the Employee Number, Name for Clerks and Managers who’s Salary is more than 1500.
+
+Query:  SELECT EMPNO, ENAME FROM EMP WHERE JOB IN ('CLERK','MANAGER') AND SAL>1500;
+
+Output:
+
++-------+---------+
+| EMPNO | ENAME   |
++-------+---------+
+|  7415 | AARAV   |
+|  7421 | THOMAS  |
+|  7566 | JONES   |
+|  7698 | BLAKE   |
+|  7782 | CLARK   |
+|  7919 | HOFFMAN |
+|  8433 | NATASHA |
++-------+---------+
+7 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 19: Display the Name, Annual Salary and Commission as “Commission Earned” of all employees whose monthly salary is greater than their Commission. The output should be in decreasing order of salary. If two or more employees have same salary, then sort them by name within the highest order of salary.
+
+Query: ELECT ENAME 'NAME' , SAL*12 'ANNUAL SALARY' , COMM 'COMMISSION EARNED' FROM EMP WHERE SAL>COMM ORDER BY SAL DESC ,ENAME ASC ;
+
+Output:
+
++--------+---------------+-------------------+
+| NAME   | ANNUAL SALARY | COMMISSION EARNED |
++--------+---------------+-------------------+
+| ALLEN  |         19200 |               300 |
+| TURNER |         18000 |                 0 |
+| ALEX   |         15000 |               500 |
+| WARD   |         15000 |               500 |
++--------+---------------+-------------------+
+
+
+========================================================================================================================================
+
+Question 20: Display the Name and Job of sales executives or managers whose names end with the letter ‘S’.
+
+Query:   SELECT ENAME, JOB FROM EMP WHERE JOB IN ('SALESMAN','MANAGER') AND ENAME LIKE ('%S');
+
+Output:  
++-------+----------+
+| ENAME | JOB      |
++-------+----------+
+| JONES | MANAGER  |
+| GRASS | SALESMAN |
++-------+----------+
+2 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 21:  Display all the Names of the Employees whose Salary is either more than 1000 but not more than 2200.
+
+Query:   SELECT ENAME FROM EMP WHERE SAL>1000 AND SAL<2200;
+
+Output:
+
++----------+
+| ENAME    |
++----------+
+| GITA     |
+| VRUSHALI |
+| SHARMIN  |
+| BANDISH  |
+| THOMAS   |
+| ALLEN    |
+| WARD     |
+| MARTIN   |
+| TURNER   |
+| ADAMS    |
+| Ruhan    |
+| MILLER   |
+| AARUSH   |
+| ALEX     |
+| NATASHA  |
+| SANGITA  |
+| SUPRIYA  |
++----------+
+17 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 22: Select Name & Salary of employees who are clerks.
+
+Query:  SELECT ENAME,SAL FROM EMP WHERE JOB='CLERK';
+
+Output:
+
++---------+------+
+| ENAME   | SAL  |
++---------+------+
+| SMITH   |  800 |
+| AARAV   | 3350 |
+| THOMAS  | 1750 |
+| ADAMS   | 1100 |
+| JAMES   |  950 |
+| MILLER  | 1300 |
+| NATASHA | 1750 |
++---------+------+
+7 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 23:  List the Department Number and Names of all Employees having Salary less than 2500.
+
+Query: SELECT ENAME, DEPTNO FROM EMP WHERE SAL<2500;
+
+Output:
+
++----------+--------+
+| ENAME    | DEPTNO |
++----------+--------+
+| GITA     |     30 |
+| VRUSHALI |     50 |
+| SHARMIN  |     20 |
+| BANDISH  |     20 |
+| SMITH    |     20 |
+| THOMAS   |     10 |
+| ALLEN    |     30 |
+| WARD     |     30 |
+| MARTIN   |     30 |
+| CLARK    |     10 |
+| TURNER   |     30 |
+| ADAMS    |     20 |
+| Ruhan    |     60 |
+| Neel     |     60 |
+| JAMES    |     30 |
+| MILLER   |     10 |
+| AARUSH   |     30 |
+| ALEX     |     30 |
+| NATASHA  |     30 |
+| SANGITA  |     50 |
+| SUPRIYA  |     50 |
++----------+--------+
+21 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 24: List the Employee Number and the Name of the President.
+
+Query: SELECT EMPNO , ENAME FROM EMP WHERE JOB='PRESIDENT';
+
+Output:
+
++-------+-------+
+| EMPNO | ENAME |
++-------+-------+
+|  7839 | KING  |
++-------+-------+
+1 row in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 25: Display Names whose job is either Clerk or Analyst or Salesman.
+
+Query: SELECT ENAME FROM EMP WHERE JOB IN ('CLERK','ANALYST','SALESMAN');
+
+Output:
+
++---------+
+| ENAME   |
++---------+
+| SMITH   |
+| AARAV   |
+| THOMAS  |
+| ALLEN   |
+| WARD    |
+| MARTIN  |
+| SCOTT   |
+| TURNER  |
+| ADAMS   |
+| JAMES   |
+| FORD    |
+| GRASS   |
+| MILLER  |
+| AARUSH  |
+| NATASHA |
+| SUPRIYA |
++---------+
+16 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 26: List the Employees whose names start with ‘B’ or ‘M’
+
+Query:  SELECT * FROM EMP WHERE ENAME LIKE ('B%') OR ENAME LIKE ('M%');
+
+Output:
++-------+---------+--------+-----------------+------+------------+------+------+--------+---------+-------------+------------+------------+----------+
+| EMPNO | ENAME   | GENDER | JOB             | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME   | PWD        | PHONE      | isActive |
++-------+---------+--------+-----------------+------+------------+------+------+--------+---------+-------------+------------+------------+----------+
+|  6781 | BANDISH | F      | Public Relation | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | BANDISH     | a12recmpm  | NULL       |        1 |
+|  7654 | MARTIN  | M      | SALESMAN        | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER  | sales@2017 | 7132300050 |        1 |
+|  7698 | BLAKE   | M      | MANAGER         | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN     | sales@2017 | 7132300027 |        1 |
+|  7934 | MILLER  | M      | CLERK           | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE | r50mpm     | 7132300055 |        0 |
++-------+---------+--------+-----------------+------+------------+------+------+--------+---------+-------------+------------+------------+----------+
+4 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 27: Give a list of Employees sorted in alphabetic order of Names.
+
+Query: SELECT EMPNO, ENAME, JOB, SAL , DEPTNO FROM EMP ORDER BY ENAME;
+
+Output:
+
++-------+----------+---------------------+------+--------+
+| EMPNO | ENAME    | JOB                 | SAL  | DEPTNO |
++-------+----------+---------------------+------+--------+
+|  7415 | AARAV    | CLERK               | 3350 |     10 |
+|  7945 | AARUSH   | SALESMAN            | 1350 |     30 |
+|  7876 | ADAMS    | CLERK               | 1100 |     20 |
+|  7949 | ALEX     | MANAGER             | 1250 |     30 |
+|  7499 | ALLEN    | SALESMAN            | 1600 |     30 |
+|  6781 | BANDISH  | Public Relation     | 1750 |     20 |
+|  7698 | BLAKE    | MANAGER             | 2850 |     30 |
+|  7782 | CLARK    | MANAGER             | 2450 |     10 |
+|  7902 | FORD     | ANALYST             | 3000 |     20 |
+|  7840 | FRED     | vice PRESIDENT      | 5000 |     20 |
+|  6001 | GITA     | Compliance officers | 1750 |     30 |
+|  7920 | GRASS    | SALESMAN            | 2575 |     30 |
+|  7919 | HOFFMAN  | MANAGER             | 4150 |     30 |
+|  7900 | JAMES    | CLERK               |  950 |     30 |
+|  7566 | JONES    | MANAGER             | 2975 |     20 |
+|  7839 | KING     | PRESIDENT           | 5000 |     10 |
+|  7654 | MARTIN   | SALESMAN            | 1250 |     30 |
+|  7934 | MILLER   | CLERK               | 1300 |     10 |
+|  8433 | NATASHA  | CLERK               | 1750 |     30 |
+|  7889 | Neel     | vice PRESIDENT      | 1000 |     60 |
+|  7888 | Ruhan    | Network             | 2000 |     60 |
+|  9400 | SANGITA  | Compliance officers | 1750 |     50 |
+|  7788 | SCOTT    | ANALYST             | 3000 |     20 |
+|  6473 | SHARMIN  | Public Relation     | 1750 |     20 |
+|  7369 | SMITH    | CLERK               |  800 |     20 |
+|  9473 | SUPRIYA  | ANALYST             | 1750 |     50 |
+|  7421 | THOMAS   | CLERK               | 1750 |     10 |
+|  7844 | TURNER   | SALESMAN            | 1500 |     30 |
+|  6129 | VRUSHALI | Compliance officers | 1750 |     50 |
+|  7521 | WARD     | SALESMAN            | 1250 |     30 |
++-------+----------+---------------------+------+--------+
+30 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 28:  Find out details of Employees where Commission is greater than 5% of the Salary.
+
+Query: SELECT * FROM EMP WHERE COMM>SAL*0.05;
+
+Output:
+
++-------+--------+--------+----------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME  | GENDER | JOB      | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+--------+--------+----------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  7499 | ALLEN  | M      | SALESMAN | 7698 | 1981-02-20 | 1600 |  300 |     30 |       4 | ALWAYS TESTE | sales@2017 | 7032300096 |        1 |
+|  7521 | WARD   | M      | SALESMAN | 7698 | 1981-02-22 | 1250 |  500 |     30 |       1 | WARD         | sales@2017 | 7132300034 |        1 |
+|  7654 | MARTIN | M      | SALESMAN | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER   | sales@2017 | 7132300050 |        1 |
+|  7920 | GRASS  | M      | SALESMAN | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS        | sales@2017 | NULL       |        1 |
+|  7934 | MILLER | M      | CLERK    | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE  | r50mpm     | 7132300055 |        0 |
+|  7945 | AARUSH | M      | SALESMAN | 7902 | 1980-02-14 | 1350 | 2700 |     30 |    NULL | AARUSH       | ABCDEF     | NULL       |        0 |
+|  7949 | ALEX   | M      | MANAGER  | 7698 | 1982-01-24 | 1250 |  500 |     30 |       5 | QUARTERREST  | sales@2017 | 7156567183 |        1 |
++-------+--------+--------+----------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+7 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 29:  Create query to display the Employee Name and Department Number for empno 7566.
+
+Query:SELECT ENAME, DEPTNO FROM EMP WHERE EMPNO=7566;
+
+Output:
++-------+--------+
+| ENAME | DEPTNO |
++-------+--------+
+| JONES |     20 |
++-------+--------+
+1 row in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 30:  List the Name and Salary of Employees who earn more than $1500 and are in Department 10 or 30. Label the columns NAME and Monthly Salary, respectively.
+
+Query:  SELECT ENAME NAME, SAL 'Monthly Salary'  FROM EMP WHERE SAL>1500 AND DEPTNO IN (10,30);
+
+Output:
++---------+--------+----------------+
+| NAME    | DEPTNO | MONTHLY SALARY |
++---------+--------+----------------+
+| GITA    |     30 |           1750 |
+| AARAV   |     10 |           3350 |
+| THOMAS  |     10 |           1750 |
+| ALLEN   |     30 |           1600 |
+| BLAKE   |     30 |           2850 |
+| CLARK   |     10 |           2450 |
+| KING    |     10 |           5000 |
+| HOFFMAN |     30 |           4150 |
+| GRASS   |     30 |           2575 |
+| NATASHA |     30 |           1750 |
++---------+--------+----------------+
+10 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 31: Display the Name, Salary and Commission for all Employees who earn Commission. Sort data in descending order of Salary and Commission.
+
+Query:  SELECT ENAME, SAL , COMM FROM EMP WHERE COMM IS NOT NULL ORDER BY SAL, COMM DESC;
+
+Output:
++--------+------+------+
+| ENAME  | SAL  | COMM |
++--------+------+------+
+| MARTIN | 1250 | 1400 |
+| WARD   | 1250 |  500 |
+| ALEX   | 1250 |  500 |
+| MILLER | 1300 | 1300 |
+| AARUSH | 1350 | 2700 |
+| TURNER | 1500 |    0 |
+| ALLEN  | 1600 |  300 |
+| GRASS  | 2575 | 2700 |
++--------+------+------+
+8 rows in set (0.01 sec)
+
+========================================================================================================================================
+
+Question 32: Display the Names of all Employees with the third letter of their Name as an “A”.
+
+Query: SELECT ENAME FROM EMP WHERE ENAME LIKE ('__A%');
+
+Output:
++---------+
+| ENAME   |
++---------+
+| SHARMIN |
+| BLAKE   |
+| CLARK   |
+| ADAMS   |
+| GRASS   |
++---------+
+5 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 33:   Display the name of all Employees that have two ‘LS’ in the name and are in department 30 or their manager is 7782.
+
+Query:  SELECT ENAME, DEPTNO, JOB FROM EMP WHERE DEPTNO=30 OR JOB='MANAGER' AND EMPNO=7782 ;
+
+Output:
+
++---------+--------+---------------------+
+| ENAME   | DEPTNO | JOB                 |
++---------+--------+---------------------+
+| GITA    |     30 | Compliance officers |
+| ALLEN   |     30 | SALESMAN            |
+| WARD    |     30 | SALESMAN            |
+| MARTIN  |     30 | SALESMAN            |
+| BLAKE   |     30 | MANAGER             |
+| CLARK   |     10 | MANAGER             |
+| TURNER  |     30 | SALESMAN            |
+| JAMES   |     30 | CLERK               |
+| HOFFMAN |     30 | MANAGER             |
+| GRASS   |     30 | SALESMAN            |
+| AARUSH  |     30 | SALESMAN            |
+| ALEX    |     30 | MANAGER             |
+| NATASHA |     30 | CLERK               |
++---------+--------+---------------------+
+13 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 34: Display Name, Job & Sal for all Emp whose job is Clerk or Analyst and their Sal is not equal to 1000, 3000 & 5000.
+
+Query: SELECT ENAME, JOB , SAL FROM EMP WHERE JOB IN ('CLERK','ANALYST') AND SAL NOT IN (1000,3000,5000);
+
+Output:
++---------+---------+------+
+| ENAME   | JOB     | SAL  |
++---------+---------+------+
+| SMITH   | CLERK   |  800 |
+| AARAV   | CLERK   | 3350 |
+| THOMAS  | CLERK   | 1750 |
+| ADAMS   | CLERK   | 1100 |
+| JAMES   | CLERK   |  950 |
+| MILLER  | CLERK   | 1300 |
+| NATASHA | CLERK   | 1750 |
+| SUPRIYA | ANALYST | 1750 |
++---------+---------+------+
+8 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 35:  Display the Name, Sal & Comm for all Employees whose Comm amount is greater than their Sal increased by 10%.
+
+Query: SELECT ENAME,SAL, COMM FROM EMP WHERE COMM>SAL*1.10;
+
+Output: 
++--------+------+------+
+| ENAME  | SAL  | COMM |
++--------+------+------+
+| MARTIN | 1250 | 1400 |
+| AARUSH | 1350 | 2700 |
++--------+------+------+
+2 rows in set (0.01 sec)
+
+========================================================================================================================================
+
+Question 36:  Display Employee Number, Name, Gross Salary (Bonus + Salary*12 + Commission) for all those Employees who belong to Department Number 20 or 30 in 
+            the ascending order of Employee Numbers.
+
+Query:   SELECT EMPNO, ENAME, (SAL*.10)+ (SAL*12)+COMM 'GROSS SALARY' FROM EMP WHERE DEPTNO IN (20,30) ORDER BY EMPNO ASC;
+
+Output:
+
++-------+---------+--------------+
+| EMPNO | ENAME   | GROSS SALARY |
++-------+---------+--------------+
+|  6001 | GITA    |         NULL |
+|  6473 | SHARMIN |         NULL |
+|  6781 | BANDISH |         NULL |
+|  7369 | SMITH   |         NULL |
+|  7499 | ALLEN   |     19660.00 |
+|  7521 | WARD    |     15625.00 |
+|  7566 | JONES   |         NULL |
+|  7654 | MARTIN  |     16525.00 |
+|  7698 | BLAKE   |         NULL |
+|  7788 | SCOTT   |         NULL |
+|  7840 | FRED    |         NULL |
+|  7844 | TURNER  |     18150.00 |
+|  7876 | ADAMS   |         NULL |
+|  7900 | JAMES   |         NULL |
+|  7902 | FORD    |         NULL |
+|  7919 | HOFFMAN |         NULL |
+|  7920 | GRASS   |     33857.50 |
+|  7945 | AARUSH  |     19035.00 |
+|  7949 | ALEX    |     15625.00 |
+|  8433 | NATASHA |         NULL |
++-------+---------+--------------+
+20 rows in set (0.01 sec)
+
+
+========================================================================================================================================
+
+Question 37: Display the Employee Number, Name, Salary, and Salary Increase by 15% expressed as a whole number. Label the column New Salary.
+
+Query:   SELECT EMPNO, ENAME, SAL, ROUND(SAL*1.15) 'NEW SALARY' FROM EMP;
+
+Output:
+
++-------+----------+------+------------+
+| EMPNO | ENAME    | SAL  | NEW SALARY |
++-------+----------+------+------------+
+|  6001 | GITA     | 1750 |       2013 |
+|  6129 | VRUSHALI | 1750 |       2013 |
+|  6473 | SHARMIN  | 1750 |       2013 |
+|  6781 | BANDISH  | 1750 |       2013 |
+|  7369 | SMITH    |  800 |        920 |
+|  7415 | AARAV    | 3350 |       3853 |
+|  7421 | THOMAS   | 1750 |       2013 |
+|  7499 | ALLEN    | 1600 |       1840 |
+|  7521 | WARD     | 1250 |       1438 |
+|  7566 | JONES    | 2975 |       3421 |
+|  7654 | MARTIN   | 1250 |       1438 |
+|  7698 | BLAKE    | 2850 |       3278 |
+|  7782 | CLARK    | 2450 |       2818 |
+|  7788 | SCOTT    | 3000 |       3450 |
+|  7839 | KING     | 5000 |       5750 |
+|  7840 | FRED     | 5000 |       5750 |
+|  7844 | TURNER   | 1500 |       1725 |
+|  7876 | ADAMS    | 1100 |       1265 |
+|  7888 | Ruhan    | 2000 |       2300 |
+|  7889 | Neel     | 1000 |       1150 |
+|  7900 | JAMES    |  950 |       1093 |
+|  7902 | FORD     | 3000 |       3450 |
+|  7919 | HOFFMAN  | 4150 |       4773 |
+|  7920 | GRASS    | 2575 |       2961 |
+|  7934 | MILLER   | 1300 |       1495 |
+|  7945 | AARUSH   | 1350 |       1553 |
+|  7949 | ALEX     | 1250 |       1438 |
+|  8433 | NATASHA  | 1750 |       2013 |
+|  9400 | SANGITA  | 1750 |       2013 |
+|  9473 | SUPRIYA  | 1750 |       2013 |
++-------+----------+------+------------+
+30 rows in set (0.02 sec)
+
+========================================================================================================================================
+
+Question 38:   Write a query that will display the employees name with the first letter capitalized an other letters lowercase and the length of their name, for all employees 
+whose name starts with J, A or M.
+
+Query: SELECT  CONCAT(UCASE(LEFT(ENAME,1)),LCASE(SUBSTRING(ENAME,2))) NAME, LENGTH(ENAME) LENGTH FROM EMP WHERE ENAME LIKE 'A%' OR 
+ENAME LIKE 'J%' OR ENAME LIKE 'M%';
+
+Output:
+
+NAME) LENGTH FROM EMP WHERE ENAME LIKE 'A%' OR ENAME LIKE 'J%' OR ENAME LIKE 'M%';
++--------+--------+
+| NAME   | LENGTH |
++--------+--------+
+| Aarav  |      5 |
+| Allen  |      5 |
+| Jones  |      5 |
+| Martin |      6 |
+| Adams  |      5 |
+| James  |      5 |
+| Miller |      6 |
+| Aarush |      6 |
+| Alex   |      4 |
++--------+--------+
+9 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 39: Create a query that will display the Employees name and commission amount. If the employee does not earn commission, put “No Commission”.
+
+Query:  SELECT ENAME,  IFNULL(COMM, 'No Commission') COMM FROM EMP;
+
+Output:
+
++----------+---------------+
+| ENAME    | COMM          |
++----------+---------------+
+| GITA     | No Commission |
+| VRUSHALI | No Commission |
+| SHARMIN  | No Commission |
+| BANDISH  | No Commission |
+| SMITH    | No Commission |
+| AARAV    | No Commission |
+| THOMAS   | No Commission |
+| ALLEN    | 300           |
+| WARD     | 500           |
+| JONES    | No Commission |
+| MARTIN   | 1400          |
+| BLAKE    | No Commission |
+| CLARK    | No Commission |
+| SCOTT    | No Commission |
+| KING     | No Commission |
+| FRED     | No Commission |
+| TURNER   | 0             |
+| ADAMS    | No Commission |
+| Ruhan    | No Commission |
+| Neel     | No Commission |
+| JAMES    | No Commission |
+| FORD     | No Commission |
+| HOFFMAN  | No Commission |
+| GRASS    | 2700          |
+| MILLER   | 1300          |
+| AARUSH   | 2700          |
+| ALEX     | 500           |
+| NATASHA  | No Commission |
+| SANGITA  | No Commission |
+| SUPRIYA  | No Commission |
++----------+---------------+
+30 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 40: Display Customers Name, Sales Amount approximate Profit Earned (Profit = 8% of Sales Amount) in whole numbers.
+
+Query:   SELECT CUSTNAME, AMOUNT , ROUND(AMOUNT*0.08) PROFIT FROM SALES;
+
+Output:
+
++----------------+----------+--------+
+| CUSTNAME       | AMOUNT   | PROFIT |
++----------------+----------+--------+
+| JOCKSPORTS     |  1703.40 |    136 |
+| JOCKSPORTS     |   485.00 |     39 |
+| JOCKSPORTS     |   292.50 |     23 |
+| JOCKSPORTS     |    50.00 |      4 |
+| JOCKSPORTS     |   350.00 |     28 |
+| JOCKSPORTS     |  2400.00 |    192 |
+| TKB SPORT SHOP |    35.00 |      3 |
+| TKB SPORT SHOP |     8.40 |      1 |
+| TKB SPORT SHOP |    58.00 |      5 |
+| VOLLYRITE      |  3306.00 |    264 |
+| VOLLYRITE      | 16569.00 |   1326 |
+| VOLLYRITE      |  2300.50 |    184 |
+| VOLLYRITE      |  5600.00 |    448 |
+| JUST TENNIS    |   450.00 |     36 |
+| JUST TENNIS    |   140.00 |     11 |
+| JUST TENNIS    |   116.00 |      9 |
+| JUST TENNIS    |    34.00 |      3 |
+| JUST TENNIS    |    24.00 |      2 |
+| EVERY MOUNTAIN |   846.80 |     68 |
+| EVERY MOUNTAIN |    24.00 |      2 |
+| EVERY MOUNTAIN |  3000.00 |    240 |
+| EVERY MOUNTAIN |   810.00 |     65 |
+| EVERY MOUNTAIN |  1500.00 |    120 |
+| EVERY MOUNTAIN |   400.00 |     32 |
+| EVERY MOUNTAIN |   240.00 |     19 |
+| EVERY MOUNTAIN |   340.00 |     27 |
+| K + T SPORTS   |  1750.00 |    140 |
+| K + T SPORTS   |  4500.00 |    360 |
+| K + T SPORTS   |  1400.00 |    112 |
+| K + T SPORTS   |  2800.00 |    224 |
+| K + T SPORTS   | 29000.00 |   2320 |
+| K + T SPORTS   |  2400.00 |    192 |
+| K + T SPORTS   |  2500.00 |    200 |
+| K + T SPORTS   |   340.00 |     27 |
+| K + T SPORTS   |   480.00 |     38 |
+| K + T SPORTS   |  1200.00 |     96 |
+| SHAPE UP       |     2.40 |      0 |
+| SHAPE UP       |   174.00 |     14 |
+| SHAPE UP       |    84.00 |      7 |
+| SHAPE UP       |   440.00 |     35 |
+| WOMENS SPORTS  |   180.00 |     14 |
+| WOMENS SPORTS  |   280.00 |     22 |
+| WOMENS SPORTS  |   250.00 |     20 |
+| NORTH WOODS    |   560.00 |     45 |
+| NORTH WOODS    |  4800.00 |    384 |
+| NORTH WOODS    |   600.00 |     48 |
+| NORTH WOODS    |   440.00 |     35 |
++----------------+----------+--------+
+47 rows in set (0.01 sec)
+
+========================================================================================================================================
+
+Question 41:  Using the sales table, you need to report the following
+				a. Sales for the first quarter of the year of 1999
+				b. Sales for the product SP TENNIS RACKET
+
+Query:   B)	  SELECT * FROM SALES WHERE PRODNAME='SP TENNIS RACKET';
+
+Output:
+
++-------+--------+----------------+--------+------------------+---------+
+| REPID | CUSTID | CUSTNAME       | PRODID | PRODNAME         | AMOUNT  |
++-------+--------+----------------+--------+------------------+---------+
+|  7499 |    104 | EVERY MOUNTAIN | 101860 | SP TENNIS RACKET |   24.00 |
+|  7844 |    108 | NORTH WOODS    | 101860 | SP TENNIS RACKET | 4800.00 |
+|  7844 |    105 | K + T SPORTS   | 101860 | SP TENNIS RACKET | 2400.00 |
++-------+--------+----------------+--------+------------------+---------+
+
+
+========================================================================================================================================
+
+Question 42:  Consider the Customer table. The Credit Limit of all the Customers is increased by 25%. Calculate the new Credit Limit and display the same along with the Name, 
+Repid and Credit Limit for all the Customers. The following should be implemented in the query result set:
+a. The Credit Limit should be expressed as a whole number, prefixed with a $ symbol.
+b. Total length of the new Credit Limit should be 10.
+c. Names of the Customers should be displayed in the title case.
+
+Query:   SELECT
+    -> CONCAT(UCASE(LEFT(NAME,1)),
+    -> LCASE(SUBSTRING(Name,2))) NAME, REPID,
+    -> LPAD(CONCAT('$',ROUND(CREDITLIMIT*1.25)),
+    -> 10, ' ' ) AS 'NEW CREDITLIMIT' FROM CUSTOMER;
+
+Output:
+
++-------------------+-------+-----------------+
+| NAME              | REPID | NEW CREDITLIMIT |
++-------------------+-------+-----------------+
+| Jocksports        |  7844 |      $6250      |
+| Tkb sport shop    |  7521 |     $12500      |
+| Vollyrite         |  7654 |      $8750      |
+| Just tennis       |  7521 |      $3750      |
+| Every mountain    |  7499 |     $12500      |
+| K + t sports      |  7844 |      $6250      |
+| Shape up          |  7521 |      $7500      |
+| Womens sports     |  7499 |     $12500      |
+| North woods       |  7844 |     $10000      |
+| Saleel sports     |  2002 |     $10000      |
+| Raj sports center |  2342 |     $31250      |
+| West woods        |  7870 |     $10000      |
+| South woods       |  7869 |     $10000      |
++-------------------+-------+-----------------+
+13 rows in set (0.01 sec)
+
+
+========================================================================================================================================
+
+Question 43:  Display the name and the department number of all employees. The department number should be displayed in the following manner:
+a. If the department number is 10, display ‘Belongs to Dept. 10’
+b. If 20, display ‘Belongs to the Dept. 20’
+c. Otherwise display ‘Neither 10 nor 20.’
+
+Query:	SELECT ENAME ,
+    -> CASE WHEN DEPTNO=10 THEN 'Belongs to Dept. 10'
+    -> WHEN DEPTNO=20 THEN 'Belongs to the Dept. 20'
+    -> ELSE 'Neither 10 nor 20'
+    -> END DEPT FROM EMP ;
+
+Output:
+
++----------+-------------------------+
+| ENAME    | DEPT                    |
++----------+-------------------------+
+| GITA     | Neither 10 nor 20       |
+| VRUSHALI | Neither 10 nor 20       |
+| SHARMIN  | Belongs to the Dept. 20 |
+| BANDISH  | Belongs to the Dept. 20 |
+| SMITH    | Belongs to the Dept. 20 |
+| AARAV    | Belongs to Dept. 10     |
+| THOMAS   | Belongs to Dept. 10     |
+| ALLEN    | Neither 10 nor 20       |
+| WARD     | Neither 10 nor 20       |
+| JONES    | Belongs to the Dept. 20 |
+| MARTIN   | Neither 10 nor 20       |
+| BLAKE    | Neither 10 nor 20       |
+| CLARK    | Belongs to Dept. 10     |
+| SCOTT    | Belongs to the Dept. 20 |
+| KING     | Belongs to Dept. 10     |
+| FRED     | Belongs to the Dept. 20 |
+| TURNER   | Neither 10 nor 20       |
+| ADAMS    | Belongs to the Dept. 20 |
+| Ruhan    | Neither 10 nor 20       |
+| Neel     | Neither 10 nor 20       |
+| JAMES    | Neither 10 nor 20       |
+| FORD     | Belongs to the Dept. 20 |
+| HOFFMAN  | Neither 10 nor 20       |
+| GRASS    | Neither 10 nor 20       |
+| MILLER   | Belongs to Dept. 10     |
+| AARUSH   | Neither 10 nor 20       |
+| ALEX     | Neither 10 nor 20       |
+| NATASHA  | Neither 10 nor 20       |
+| SANGITA  | Neither 10 nor 20       |
+| SUPRIYA  | Neither 10 nor 20       |
++----------+-------------------------+
+30 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+
+Question 44:  Display the name, first letter of the name (as Abbreviated Name) and the annual compensation for all employees. The following issues should be taken care of:
+a. The annual compensation has to be calculated by adding the salary and the commission earned by the employee and multiplying the value by 12.
+b. The first letter of the employee name should be in upper case.
+c. If the employee does not earn any commission, the commission values should be taken as 600.
+
+Query:  SELECT ENAME, UCASE(LEFT(ENAME,1)) AS 'ABBREVIATED NAME' ,(SAL+IFNULL(COMM,600))*12 AS 'ANNUAL COMPENSATION' FROM EMP;
+
+Output:
+
++----------+------------------+---------------------+
+| ENAME    | ABBREVIATED NAME | ANNUAL COMPENSATION |
++----------+------------------+---------------------+
+| GITA     | G                |               28200 |
+| VRUSHALI | V                |               28200 |
+| SHARMIN  | S                |               28200 |
+| BANDISH  | B                |               28200 |
+| SMITH    | S                |               16800 |
+| AARAV    | A                |               47400 |
+| THOMAS   | T                |               28200 |
+| ALLEN    | A                |               22800 |
+| WARD     | W                |               21000 |
+| JONES    | J                |               42900 |
+| MARTIN   | M                |               31800 |
+| BLAKE    | B                |               41400 |
+| CLARK    | C                |               36600 |
+| SCOTT    | S                |               43200 |
+| KING     | K                |               67200 |
+| FRED     | F                |               67200 |
+| TURNER   | T                |               18000 |
+| ADAMS    | A                |               20400 |
+| Ruhan    | R                |               31200 |
+| Neel     | N                |               19200 |
+| JAMES    | J                |               18600 |
+| FORD     | F                |               43200 |
+| HOFFMAN  | H                |               57000 |
+| GRASS    | G                |               63300 |
+| MILLER   | M                |               31200 |
+| AARUSH   | A                |               48600 |
+| ALEX     | A                |               21000 |
+| NATASHA  | N                |               28200 |
+| SANGITA  | S                |               28200 |
+| SUPRIYA  | S                |               28200 |
++----------+------------------+---------------------+
+30 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 45: Display the Order ID, the Total Value of the Order and the Commission Plan taking into consideration the following-
+a. If the Commission Plan is A display it as Anonymous
+b. If the Commission Plan is B display it as Business
+c. If the Commission Plan is C display it as Casual
+d. If no Commission Plan has been mentioned then display Commission Not Allowed.
+
+Query: SELECT ORDID, TOTAL,
+    	  -> CASE WHEN COMMPLAN='A' THEN 'ANONYMOUS'
+  	  -> WHEN COMMPLAN='B' THEN 'BUSINESS'
+    	-> WHEN COMMPLAN='C' THEN 'CASUAL'
+    	-> ELSE 'COMMISSION NOT ALLOWED' END COMM FROM ORD;
+
+Output:
+
++-------+----------+------------------------+
+| ORDID | TOTAL    | COMM                   |
++-------+----------+------------------------+
+|   601 |     2.40 | ANONYMOUS              |
+|   602 |    56.00 | BUSINESS               |
+|   603 |   224.00 | COMMISSION NOT ALLOWED |
+|   604 |   698.00 | ANONYMOUS              |
+|   606 |     3.40 | ANONYMOUS              |
+|   607 |     5.60 | CASUAL                 |
+|   608 |    35.20 | CASUAL                 |
+|   609 |    97.50 | BUSINESS               |
+|   610 |   101.40 | ANONYMOUS              |
+|   611 |    45.00 | BUSINESS               |
+|   612 |  5860.00 | CASUAL                 |
+|   613 |  6400.00 | COMMISSION NOT ALLOWED |
+|   614 | 23940.00 | COMMISSION NOT ALLOWED |
+|   615 |   710.00 | COMMISSION NOT ALLOWED |
+|   616 |   764.00 | COMMISSION NOT ALLOWED |
+|   617 | 46370.00 | COMMISSION NOT ALLOWED |
+|   618 |  3510.50 | ANONYMOUS              |
+|   619 |  1260.00 | COMMISSION NOT ALLOWED |
+|   620 |  4450.00 | COMMISSION NOT ALLOWED |
+|   621 |   730.00 | ANONYMOUS              |
+|   622 |  1125.00 | ANONYMOUS              |
+|   624 |   189.00 | CASUAL                 |
+|   625 |  1255.00 | COMMISSION NOT ALLOWED |
+|   626 |  1675.00 | COMMISSION NOT ALLOWED |
+|   627 |   250.00 | COMMISSION NOT ALLOWED |
+|   628 |   473.93 | ANONYMOUS              |
+|   629 |   289.99 | ANONYMOUS              |
+|   630 |   362.12 | COMMISSION NOT ALLOWED |
+|   631 |   232.87 | COMMISSION NOT ALLOWED |
+|   632 |   473.93 | ANONYMOUS              |
+|   633 |   289.99 | ANONYMOUS              |
+|   634 |   362.12 | COMMISSION NOT ALLOWED |
+|   635 |   232.87 | COMMISSION NOT ALLOWED |
++-------+----------+------------------------+
+33 rows in set (0.02 sec)
+
+
+========================================================================================================================================
+
+Question 46:  List all the employees who are living in ‘BOSTON’.
+
+Query: SELECT  E.ENAME , D.LOC FROM EMP1 E JOIN DEPT D ON E.DEPTNO=D.DEPTNO WHERE D.LOC='BOSTON';
+
+Output:
++----------+--------+
+| ENAME    | LOC    |
++----------+--------+
+| STEVEN   | BOSTON |
+| SHERLOCK | BOSTON |
+| STEPHEN  | BOSTON |
+| SHERLOCK | BOSTON |
+| sherlock | BOSTON |
+| troy     | BOSTON |
++----------+--------+
+
+
+========================================================================================================================================
+
+Question 47:  List the names of employees who stay in city whose second letter is ‘A’ or ‘H’.
+
+Query:  SELECT E.ENAME FROM EMP E JOIN DEPT D ON E.DEPTNO=D.DEPTNO WHERE D.LOC LIKE '_A%' OR D.LOC LIKE '_H%';
+
+Output:
+
++---------+
+| ENAME   |
++---------+
+| SHARMIN |
+| BANDISH |
+| SMITH   |
+| JONES   |
+| SCOTT   |
+| FRED    |
+| ADAMS   |
+| FORD    |
+| GITA    |
+| ALLEN   |
+| WARD    |
+| MARTIN  |
+| BLAKE   |
+| TURNER  |
+| JAMES   |
+| HOFFMAN |
+| GRASS   |
+| AARUSH  |
+| ALEX    |
+| NATASHA |
+| Ruhan   |
+| Neel    |
++---------+
+
+========================================================================================================================================
+
+
+Question 48:  List names of employees who are working in ‘SALES’ department.
+
+Query: SELECT D.DEPTNO, D.DNAME , E.ENAME FROM DEPT D JOIN EMP E ON D.DEPTNO=E.DEPTNO WHERE D.DNAME='SALES';
+
+Output:
+
+ALES';
++--------+-------+---------+
+| DEPTNO | DNAME | ENAME   |
++--------+-------+---------+
+|     30 | SALES | GITA    |
+|     30 | SALES | ALLEN   |
+|     30 | SALES | WARD    |
+|     30 | SALES | MARTIN  |
+|     30 | SALES | BLAKE   |
+|     30 | SALES | TURNER  |
+|     30 | SALES | JAMES   |
+|     30 | SALES | HOFFMAN |
+|     30 | SALES | GRASS   |
+|     30 | SALES | AARUSH  |
+|     30 | SALES | ALEX    |
+|     30 | SALES | NATASHA |
++--------+-------+---------+
+
+
+========================================================================================================================================
+
+Question 49:  Print the name of employees in the ascending order of employee name.
+
+Query:    SELECT ENAME FROM EMP ORDER BY ENAME ;
+
+Output:
+
++----------+
+| ENAME    |
++----------+
+| AARAV    |
+| AARUSH   |
+| ADAMS    |
+| ALEX     |
+| ALLEN    |
+| BANDISH  |
+| BLAKE    |
+| CLARK    |
+| FORD     |
+| FRED     |
+| GITA     |
+| GRASS    |
+| HOFFMAN  |
+| JAMES    |
+| JONES    |
+| KING     |
+| MARTIN   |
+| MILLER   |
+| NATASHA  |
+| Neel     |
+| Ruhan    |
+| SANGITA  |
+| SCOTT    |
+| SHARMIN  |
+| SMITH    |
+| SUPRIYA  |
+| THOMAS   |
+| TURNER   |
+| VRUSHALI |
+| WARD     |
++----------+
+30 rows in set (0.01 sec)
+
+
+========================================================================================================================================
+
+
+Question 50: Print employee information in the descending order of salary.
+
+Query:  SELECT * FROM EMP ORDER BY SAL DESC;
+
+Output:
+
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME    | GENDER | JOB                 | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  7839 | KING     | M      | PRESIDENT           | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING         | r50mpm     | 7132300081 |        1 |
+|  7840 | FRED     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE   | a12recmpm  | NULL       |        1 |
+|  7919 | HOFFMAN  | M      | MANAGER             | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL     | sales@2017 | NULL       |        1 |
+|  7415 | AARAV    | M      | CLERK               | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV        | NULL       | 7032300084 |        0 |
+|  7788 | SCOTT    | M      | ANALYST             | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND   | a12recmpm  | NULL       |        1 |
+|  7902 | FORD     | M      | ANALYST             | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO      | a12recmpm  | NULL       |        0 |
+|  7566 | JONES    | M      | MANAGER             | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB    | a12recmpm  | 7132300039 |        1 |
+|  7698 | BLAKE    | M      | MANAGER             | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN      | sales@2017 | 7132300027 |        1 |
+|  7920 | GRASS    | M      | SALESMAN            | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS        | sales@2017 | NULL       |        1 |
+|  7782 | CLARK    | M      | MANAGER             | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK        | r50mpm     | 7032300001 |        1 |
+|  7888 | Ruhan    | M      | Network             | 7888 | 1983-08-09 | 2000 | NULL |     60 |       1 | Ruhan        | BRD@1122   | NULL       |        1 |
+|  6001 | GITA     | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | GITA         | sales@2017 | NULL       |        1 |
+|  6129 | VRUSHALI | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | VRUSHALI     | PUN@8877   | NULL       |        1 |
+|  6473 | SHARMIN  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | SHARMIN      | a12recmpm  | NULL       |        1 |
+|  6781 | BANDISH  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | BANDISH      | a12recmpm  | NULL       |        1 |
+|  7421 | THOMAS   | M      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     10 |       1 | THOMAS       | r50mpm     | 7032300011 |        0 |
+|  8433 | NATASHA  | F      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | NATASHA      | sales@2017 | NULL       |        1 |
+|  9400 | SANGITA  | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SANGITA      | NULL       | NULL       |        1 |
+|  9473 | SUPRIYA  | F      | ANALYST             | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SUPRIYA      | XYZ@1234   | NULL       |        1 |
+|  7499 | ALLEN    | M      | SALESMAN            | 7698 | 1981-02-20 | 1600 |  300 |     30 |       4 | ALWAYS TESTE | sales@2017 | 7032300096 |        1 |
+|  7844 | TURNER   | M      | SALESMAN            | 7698 | 1981-09-08 | 1500 |    0 |     30 |       5 | SAND DUST    | sales@2017 | NULL       |        1 |
+|  7945 | AARUSH   | M      | SALESMAN            | 7902 | 1980-02-14 | 1350 | 2700 |     30 |    NULL | AARUSH       | ABCDEF     | NULL       |        0 |
+|  7934 | MILLER   | M      | CLERK               | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE  | r50mpm     | 7132300055 |        0 |
+|  7521 | WARD     | M      | SALESMAN            | 7698 | 1981-02-22 | 1250 |  500 |     30 |       1 | WARD         | sales@2017 | 7132300034 |        1 |
+|  7654 | MARTIN   | M      | SALESMAN            | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER   | sales@2017 | 7132300050 |        1 |
+|  7949 | ALEX     | M      | MANAGER             | 7698 | 1982-01-24 | 1250 |  500 |     30 |       5 | QUARTERREST  | sales@2017 | 7156567183 |        1 |
+|  7876 | ADAMS    | M      | CLERK               | 7788 | 1983-01-12 | 1100 | NULL |     20 |       1 | CRAZY ANYONE | a12recmpm  | 7132300086 |        1 |
+|  7889 | Neel     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 1000 | NULL |     60 |       0 | Neel         | BRD@1122   | NULL       |        1 |
+|  7900 | JAMES    | M      | CLERK               | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  7369 | SMITH    | M      | CLERK               | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE      | a12recmpm  | 7032300023 |        0 |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+30 rows in set (0.00 sec)
+
+========================================================================================================================================
+
+Question 51: Display employee information in ascending order of year.
+
+Query:  SELECT  * FROM EMP ORDER BY YEAR(HIREDATE) ASC;
+
+Output:
+
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME    | GENDER | JOB                 | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  7369 | SMITH    | M      | CLERK               | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE      | a12recmpm  | 7032300023 |        0 |
+|  7920 | GRASS    | M      | SALESMAN            | 7919 | 1980-02-14 | 2575 | 2700 |     30 |       5 | GRASS        | sales@2017 | NULL       |        1 |
+|  7945 | AARUSH   | M      | SALESMAN            | 7902 | 1980-02-14 | 1350 | 2700 |     30 |    NULL | AARUSH       | ABCDEF     | NULL       |        0 |
+|  6001 | GITA     | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | GITA         | sales@2017 | NULL       |        1 |
+|  6129 | VRUSHALI | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | VRUSHALI     | PUN@8877   | NULL       |        1 |
+|  6473 | SHARMIN  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | SHARMIN      | a12recmpm  | NULL       |        1 |
+|  6781 | BANDISH  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | BANDISH      | a12recmpm  | NULL       |        1 |
+|  7415 | AARAV    | M      | CLERK               | 7902 | 1981-12-31 | 3350 | NULL |     10 |    NULL | AARAV        | NULL       | 7032300084 |        0 |
+|  7421 | THOMAS   | M      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     10 |       1 | THOMAS       | r50mpm     | 7032300011 |        0 |
+|  7499 | ALLEN    | M      | SALESMAN            | 7698 | 1981-02-20 | 1600 |  300 |     30 |       4 | ALWAYS TESTE | sales@2017 | 7032300096 |        1 |
+|  7521 | WARD     | M      | SALESMAN            | 7698 | 1981-02-22 | 1250 |  500 |     30 |       1 | WARD         | sales@2017 | 7132300034 |        1 |
+|  7566 | JONES    | M      | MANAGER             | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB    | a12recmpm  | 7132300039 |        1 |
+|  7654 | MARTIN   | M      | SALESMAN            | 7698 | 1981-09-28 | 1250 | 1400 |     30 |       6 | LIFE RACER   | sales@2017 | 7132300050 |        1 |
+|  7698 | BLAKE    | M      | MANAGER             | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN      | sales@2017 | 7132300027 |        1 |
+|  7782 | CLARK    | M      | MANAGER             | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK        | r50mpm     | 7032300001 |        1 |
+|  7839 | KING     | M      | PRESIDENT           | NULL | 1981-11-17 | 5000 | NULL |     10 |       1 | KING         | r50mpm     | 7132300081 |        1 |
+|  7844 | TURNER   | M      | SALESMAN            | 7698 | 1981-09-08 | 1500 |    0 |     30 |       5 | SAND DUST    | sales@2017 | NULL       |        1 |
+|  7900 | JAMES    | M      | CLERK               | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  7902 | FORD     | M      | ANALYST             | 7566 | 1981-12-03 | 3000 | NULL |     20 |       4 | CONBRIO      | a12recmpm  | NULL       |        0 |
+|  8433 | NATASHA  | F      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | NATASHA      | sales@2017 | NULL       |        1 |
+|  9400 | SANGITA  | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SANGITA      | NULL       | NULL       |        1 |
+|  9473 | SUPRIYA  | F      | ANALYST             | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SUPRIYA      | XYZ@1234   | NULL       |        1 |
+|  7788 | SCOTT    | M      | ANALYST             | 7566 | 1982-12-09 | 3000 | NULL |     20 |       3 | WHITE SAND   | a12recmpm  | NULL       |        1 |
+|  7919 | HOFFMAN  | M      | MANAGER             | 7566 | 1982-03-24 | 4150 | NULL |     30 |       3 | INTERVAL     | sales@2017 | NULL       |        1 |
+|  7934 | MILLER   | M      | CLERK               | 7782 | 1982-01-23 | 1300 | 1300 |     10 |       2 | QUARTERNOTE  | r50mpm     | 7132300055 |        0 |
+|  7949 | ALEX     | M      | MANAGER             | 7698 | 1982-01-24 | 1250 |  500 |     30 |       5 | QUARTERREST  | sales@2017 | 7156567183 |        1 |
+|  7840 | FRED     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 5000 | NULL |     20 |       1 | SAND STONE   | a12recmpm  | NULL       |        1 |
+|  7876 | ADAMS    | M      | CLERK               | 7788 | 1983-01-12 | 1100 | NULL |     20 |       1 | CRAZY ANYONE | a12recmpm  | 7132300086 |        1 |
+|  7888 | Ruhan    | M      | Network             | 7888 | 1983-08-09 | 2000 | NULL |     60 |       1 | Ruhan        | BRD@1122   | NULL       |        1 |
+|  7889 | Neel     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 1000 | NULL |     60 |       0 | Neel         | BRD@1122   | NULL       |        1 |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+30 rows in set (0.03 sec)
+
+
+
+========================================================================================================================================
+
+Question 52: Display job, deptno, names of employee whose name starts with ‘B’ or ‘M’.
+
+Query:  SELECT ENAME,JOB, DEPTNO FROM EMP WHERE ENAME LIKE ('B%') OR ENAME LIKE ('M%');
+
+Output:
+
++---------+-----------------+--------+
+| ENAME   | JOB             | DEPTNO |
++---------+-----------------+--------+
+| BANDISH | Public Relation |     20 |
+| MARTIN  | SALESMAN        |     30 |
+| BLAKE   | MANAGER         |     30 |
+| MILLER  | CLERK           |     10 |
++---------+-----------------+--------+
+4 rows in set (0.00 sec)
+
+
+========================================================================================================================================
+
+Question 53 : List the employees whose comm is null and salary does not exceed 3000.
+
+Query:  SELECT * FROM EMP WHERE COMM IS NULL AND SAL<3000;
+
+Output:
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+| EMPNO | ENAME    | GENDER | JOB                 | MGR  | HIREDATE   | SAL  | COMM | DEPTNO | BONUSID | USER NAME    | PWD        | PHONE      | isActive |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+|  6001 | GITA     | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | GITA         | sales@2017 | NULL       |        1 |
+|  6129 | VRUSHALI | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | VRUSHALI     | PUN@8877   | NULL       |        1 |
+|  6473 | SHARMIN  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | SHARMIN      | a12recmpm  | NULL       |        1 |
+|  6781 | BANDISH  | F      | Public Relation     | 7920 | 1981-07-19 | 1750 | NULL |     20 |       1 | BANDISH      | a12recmpm  | NULL       |        1 |
+|  7369 | SMITH    | M      | CLERK               | 7902 | 1980-12-17 |  800 | NULL |     20 |       2 | TRITONE      | a12recmpm  | 7032300023 |        0 |
+|  7421 | THOMAS   | M      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     10 |       1 | THOMAS       | r50mpm     | 7032300011 |        0 |
+|  7566 | JONES    | M      | MANAGER             | 7839 | 1981-04-02 | 2975 | NULL |     20 |       4 | HONEYCOMB    | a12recmpm  | 7132300039 |        1 |
+|  7698 | BLAKE    | M      | MANAGER             | 7839 | 1981-05-01 | 2850 | NULL |     30 |       1 | BIG BEN      | sales@2017 | 7132300027 |        1 |
+|  7782 | CLARK    | M      | MANAGER             | 7839 | 1981-06-09 | 2450 | NULL |     10 |       3 | CLARK        | r50mpm     | 7032300001 |        1 |
+|  7876 | ADAMS    | M      | CLERK               | 7788 | 1983-01-12 | 1100 | NULL |     20 |       1 | CRAZY ANYONE | a12recmpm  | 7132300086 |        1 |
+|  7888 | Ruhan    | M      | Network             | 7888 | 1983-08-09 | 2000 | NULL |     60 |       1 | Ruhan        | BRD@1122   | NULL       |        1 |
+|  7889 | Neel     | M      | vice PRESIDENT      | 7839 | 1983-08-09 | 1000 | NULL |     60 |       0 | Neel         | BRD@1122   | NULL       |        1 |
+|  7900 | JAMES    | M      | CLERK               | 7698 | 1981-12-03 |  950 | NULL |     30 |       2 | CRAZY LEADER | sales@2017 | 7132300042 |        1 |
+|  8433 | NATASHA  | F      | CLERK               | 7920 | 1981-07-19 | 1750 | NULL |     30 |       1 | NATASHA      | sales@2017 | NULL       |        1 |
+|  9400 | SANGITA  | F      | Compliance officers | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SANGITA      | NULL       | NULL       |        1 |
+|  9473 | SUPRIYA  | F      | ANALYST             | 7920 | 1981-07-19 | 1750 | NULL |     50 |       1 | SUPRIYA      | XYZ@1234   | NULL       |        1 |
++-------+----------+--------+---------------------+------+------------+------+------+--------+---------+--------------+------------+------------+----------+
+16 rows in set (0.00 sec)
+
+

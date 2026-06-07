@@ -1,0 +1,122 @@
+
+Q.3) Union/Union ALL Queries on Various type of Joins using OLD and SQL Standard Syntax Copying table structure,
+ Copying data from one table to another Using AUTO_INCREMENT
+ 
+ 
+ Microsoft Windows [Version 10.0.26200.8524]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Sanjana>mysql --version
+mysql  Ver 8.0.45 for Win64 on x86_64 (MySQL Community Server - GPL)
+
+C:\Users\Sanjana>mysql -u root -p
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 88
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| db3                |
+| dbt_self_learning  |
+| dbt_self_learning2 |
+| demobuild          |
+| information_schema |
+| my_new_data        |
+| myhibernate_db     |
+| mysql              |
+| performance_schema |
+| sanjanadb1         |
+| selflearning_dbt   |
+| sys                |
+| test               |
++--------------------+
+13 rows in set (0.01 sec)
+ mysql> CREATE DATABASE dbt_self_learning3;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> -- Create Department Table
+mysql> CREATE TABLE Dept (
+    ->     dept_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     dept_name VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.10 sec)
+
+mysql>
+mysql> -- Create Employee Table
+mysql> CREATE TABLE Emp (
+    ->     emp_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     emp_name VARCHAR(50),
+    ->     dept_id INT
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- Insert Sample Data
+mysql> INSERT INTO Dept (dept_name) VALUES ('HR'), ('IT'), ('Sales');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Emp (emp_name, dept_id) VALUES ('Amit', 1), ('Rahul', 2), ('Priya', NULL);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT e.emp_name, d.dept_name FROM Emp e, Dept d WHERE e.dept_id = d.dept_id
+    -> UNION ALL
+    -> SELECT e.emp_name, d.dept_name FROM Emp e, Dept d WHERE e.dept_id = d.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Amit     | HR        |
+| Rahul    | IT        |
+| Amit     | HR        |
+| Rahul    | IT        |
++----------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT e.emp_name, d.dept_name FROM Emp e LEFT JOIN Dept d ON e.dept_id = d.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Amit     | HR        |
+| Rahul    | IT        |
+| Priya    | NULL      |
++----------+-----------+
+3 rows in set (0.00 sec)
+
+SELECT e.emp_name, d.dept_name FROM Emp e, Dept d WHERE e.dept_id(+) = d' at line 1
+mysql> SELECT e.emp_name, d.dept_name FROM Emp e LEFT JOIN Dept d ON e.dept_id = d.dept_id
+    -> UNION
+    -> SELECT e.emp_name, d.dept_name FROM Emp e RIGHT JOIN Dept d ON e.dept_id = d.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Amit     | HR        |
+| Rahul    | IT        |
+| Priya    | NULL      |
+| NULL     | Sales     |
++----------+-----------+
+4 rows in set (0.01 sec)
+
+
+mysql> CREATE TABLE Emp_Backup AS SELECT * FROM Emp WHERE 1 = 0;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Emp_Full_Backup AS SELECT * FROM Emp;
+Query OK, 3 rows affected (0.06 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+
+
+
